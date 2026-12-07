@@ -37,3 +37,11 @@ Published to prototype main in commit 3abce178530f52c439cc1eba68840b0d8e862e6e; 
 - [ ] Verify GitHub Pages deployment, rendered photographs/fonts, mobile widths 320/360/390/768/1440, interactions and accessibility in a browser. V2 tests are not V3 tests.
 - Public catalogue and reviews unavailable to retrieval; do not present sample awards as real or invent testimonials.
 - No production changes.
+
+## Human-first V4 — photography and visual polish
+- [x] Preserve V3 functionality and previous prototype files.
+- [x] Remove heavy hero photo framing, simplify secondary CTA, refine typography, spacing, dividers and responsive image sizing.
+- [x] Add one lazy-loaded below-fold study photo with attribution (Oladimeji Ajegbile, Ibadan, Nigeria: https://www.pexels.com/photo/a-man-reading-indoor-2325729/). Retain Victor Abobade's credited hero photograph.
+- [x] Verify JS syntax, unique IDs, in-page navigation targets, control presence and exact GitHub file content (commit 7815e40f744a4fd61147060ceb7bb238bd0e7adb).
+- [ ] Browser screenshots, rendered asset availability, mobile layout and interaction regression tests remain outstanding; repository checks are not visual acceptance.
+- [ ] Confirm Pages deployment of V4. No production changes.
