@@ -28,3 +28,12 @@ Standalone, mobile-first homepage for review only. Do not modify production or c
 New independent file: human-v2.html. No production changes. Exact local design skill files and the original ten-item notebook list were not available; the recovered Quil motion baseline and existing code guided the selected changes.
 
 Published to prototype main in commit 3abce178530f52c439cc1eba68840b0d8e862e6e; exact tested HTML blob verified: 5c89fc1a6d3a5de9b98ed69e9d64f38801f9e740. GitHub Pages deployment status requires verification.
+
+## Human-first V3
+- [x] Preserve V2 hero, original brand, student photo, simple eligibility demo, native scrolling and motion.
+- [x] Add funding desk with four filters, clearly labelled fictional examples, and live catalogue link.
+- [x] Add three-state local application tracker, student scenario, real reviews destination, resources section and grouped footer.
+- [x] Commit separate human-v3.html (20bd98d2dba5edbbf5ae2d3f3fa50f575513ae12); confirm fetched source is identical, JS parses, IDs are unique, internal anchor targets exist.
+- [ ] Verify GitHub Pages deployment, rendered photographs/fonts, mobile widths 320/360/390/768/1440, interactions and accessibility in a browser. V2 tests are not V3 tests.
+- Public catalogue and reviews unavailable to retrieval; do not present sample awards as real or invent testimonials.
+- No production changes.
