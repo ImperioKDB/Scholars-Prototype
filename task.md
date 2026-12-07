@@ -14,3 +14,17 @@ Standalone, mobile-first homepage for review only. Do not modify production or c
 - [ ] Confirm hosted homepage loads with original logo, fonts and styles.
 - [ ] Confirm mobile navigation, eligibility toggle, tracker and FAQ on hosted page.
 - [ ] Review visual direction with owner before any production integration.
+
+## Human-first v2 — refinement pass
+
+- [x] Keep existing human-first content, photo attribution, original colors and one-question eligibility flow.
+- [x] Refine hero typography, image frame and CTA hierarchy; add explanatory visual examples for profile, matching and application tracking.
+- [x] Apply native staggered entrance, one-shot scroll reveal, sticky header, logo entrance, nav reveal, hover feedback, subtle desktop-only magnetic CTA, photo tilt, pointer spotlight and back-to-top.
+- [x] Respect reduced motion, native scrolling and touch input; no motion libraries or custom cursor.
+- [x] Chromium / Playwright: 320, 360, 390, 768, 1440px, overflow, headline, nav/Escape, both demo states, FAQ, back-to-top, no JS errors; desktop pointer effects tested separately.
+- [ ] Hosted photo, original logo and font verification: external requests blocked in test environment; the file uses the original photo URL and explicit fallback.
+- [ ] Student usability and real-device review. Visual approval not implied by automated tests.
+
+New independent file: human-v2.html. No production changes. Exact local design skill files and the original ten-item notebook list were not available; the recovered Quil motion baseline and existing code guided the selected changes.
+
+Published to prototype main in commit 3abce178530f52c439cc1eba68840b0d8e862e6e; exact tested HTML blob verified: 5c89fc1a6d3a5de9b98ed69e9d64f38801f9e740. GitHub Pages deployment status requires verification.
