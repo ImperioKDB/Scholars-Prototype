@@ -45,3 +45,11 @@ Published to prototype main in commit 3abce178530f52c439cc1eba68840b0d8e862e6e; 
 - [x] Verify JS syntax, unique IDs, in-page navigation targets, control presence and exact GitHub file content (commit 7815e40f744a4fd61147060ceb7bb238bd0e7adb).
 - [ ] Browser screenshots, rendered asset availability, mobile layout and interaction regression tests remain outstanding; repository checks are not visual acceptance.
 - [ ] Confirm Pages deployment of V4. No production changes.
+
+## V4 — visual craftsmanship pass
+- [x] Refine existing V4 in place: award cards, single live-catalogue CTA, concise demo and Ade copy, compact step previews, editorial resource feature, closing CTA and oversized footer wordmark.
+- [x] Retain both student photographs and existing local controls; use three article titles, slugs and reading times verified against Scholars lib/resource-content.ts.
+- [x] Validate JS syntax, unique IDs, anchors, existing control counts, 4 filter states and 3 tracker states via mock DOM handlers; confirm exact committed file.
+- [x] Rollback reference: V4 original commit 7815e40f744a4fd61147060ceb7bb238bd0e7adb, blob 8d9e244457d5c0f4d151336a0e0bed5e4722bd16. Refined commit d6f30b1544baa85e5d11063adb5dbffefcdd72d2.
+- [ ] Verify Pages deployment and rendered desktop/mobile layout, actual controls, article destinations, reduced-motion behavior and accessibility. Mock checks are not browser tests.
+- Scholarship cards remain explicitly fictional; no invented provider identities, award amounts, deadlines or testimonials. Production unchanged.
