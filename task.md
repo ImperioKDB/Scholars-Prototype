@@ -53,3 +53,15 @@ Published to prototype main in commit 3abce178530f52c439cc1eba68840b0d8e862e6e; 
 - [x] Rollback reference: V4 original commit 7815e40f744a4fd61147060ceb7bb238bd0e7adb, blob 8d9e244457d5c0f4d151336a0e0bed5e4722bd16. Refined commit d6f30b1544baa85e5d11063adb5dbffefcdd72d2.
 - [ ] Verify Pages deployment and rendered desktop/mobile layout, actual controls, article destinations, reduced-motion behavior and accessibility. Mock checks are not browser tests.
 - Scholarship cards remain explicitly fictional; no invented provider identities, award amounts, deadlines or testimonials. Production unchanged.
+
+## V4 — elegant public homepage (2026-12-08)
+- [x] Remove fictional scholarship previews, eligibility demo, miniature app screens and application tracker from homepage; retain access to real catalogue.
+- [x] Retain original brand, both credited Nigerian photographs, concise benefits, FAQs, signup and browse links; reduce Resource Center to a teaser until its dedicated phase.
+- [x] Add four real student testimonials from production via read-only SELECT filtered by approved = true AND consent = true, in the existing homepage order; preserve original quotes, names and roles. Static prototype snapshot only; production should use the existing dynamic consent-filtered TestimonialsSection and reflect withdrawals.
+- [x] Native scrolling, smooth anchor navigation, one-shot reveals, image hover motion, animated mobile menu, keyboard/outside-click dismissal and reduced-motion CSS. Remove demo handlers, unused selectors and Tailwind browser compiler.
+- [x] Exact source verification, script syntax, unique IDs, anchor targets, testimonial fidelity, mock-DOM navigation and fallback/back-to-top checks. Latest code commit 41485412b007fcc8d12d352cc9359dfca42fdbac; rollback baseline d6f30b1544baa85e5d11063adb5dbffefcdd72d2.
+- [ ] Hosted visual acceptance and mobile/keyboard/accessibility/performance tests; verify actual photos and typography.
+- [ ] After homepage approval, migrate presentation changes only via separate production-repo PR; preserve SEO, public routes, auth, matching and application behavior.
+- [ ] Audit and fix existing app UX incrementally: navigation, onboarding, eligibility and scholarship discovery, saving, tracking, notification clarity; regression test each change before rollout.
+- [ ] Then audit and complete Resource Center; verify content, search, categories, article pages, editorial workflows and production readiness.
+- No production changes or database writes.
