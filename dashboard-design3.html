@@ -1,0 +1,5672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F5EF">
+  <meta name="description" content="Scholars — your scholarship discovery and application workspace.">
+  <title>Scholars — Your Funding Journey</title>
+
+  <!--
+    SCHOLARS DESIGN 3 — HTMLHOST PROTOTYPE
+    Premium Engineering Standard v1.0.
+
+    All scholarship records, scores and application statuses are illustrative.
+    No production APIs, authentication services or databases are connected.
+    The original public Scholars logo is used as a static image.
+    Hero photographs use HTMLHost's image service.
+    Ade is represented by a self-contained, layered vector illustration.
+
+    The mandatory HTMLHost Tailwind browser runtime and external fonts
+    are prototype dependencies. Production should compile Tailwind,
+    self-host fonts, optimize imagery and configure versioned caching.
+    Image transfer budgets, Core Web Vitals and Level IV qualification
+    remain unverified until the served prototype is measured.
+  -->
+
+  <link rel="icon" href="https://www.scholars.com.ng/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.14/dist/index.global.js"></script>
+
+  <style type="text/tailwindcss">
+
+    @theme {
+      --color-navy: #0B1E3D;
+      --color-parchment: #F7F5EF;
+      --color-ink: #10151F;
+      --color-emerald: #15705A;
+      --color-muted: #66717C;
+      --color-line: #E4E0D7;
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Manrope", system-ui, sans-serif;
+    }
+
+    :root {
+      --navy: #0B1E3D;
+      --parchment: #F7F5EF;
+      --ink: #10151F;
+      --emerald: #15705A;
+      --muted: #66717C;
+      --line: #E4E0D7;
+      --surface: #FFFEFB;
+      --warning: #99601B;
+      --danger: #A43D31;
+      --sidebar: 246px;
+
+      --press: 100ms;
+      --feedback: 160ms;
+      --popover: 220ms;
+      --drawer: 320ms;
+      --ease: cubic-bezier(.2,.8,.2,1);
+
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    html {
+      scroll-padding-top: 80px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: "Manrope", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body:has(dialog[open]) { overflow: hidden; }
+
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { overflow-wrap: anywhere; }
+
+    h1, h2, .display {
+      font-family: "Fraunces", Georgia, serif;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      cursor: pointer;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--emerald);
+      outline-offset: 4px;
+    }
+
+    button, .interactive {
+      transition:
+        background var(--feedback) var(--ease),
+        border-color var(--feedback) var(--ease),
+        color var(--feedback) var(--ease),
+        transform var(--press) var(--ease),
+        box-shadow var(--feedback) var(--ease);
+    }
+
+    button:not(:disabled):active,
+    .interactive:active {
+      transform: scale(.975);
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .icon-sm { width: 16px; height: 16px; }
+    .icon-lg { width: 24px; height: 24px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 12px;
+      z-index: 200;
+      background: var(--navy);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+    }
+
+    .skip-link:focus { top: 12px; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy);
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -1.1px;
+      line-height: 1;
+    }
+
+    .icon-button {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      border-radius: 12px;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .button {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .button-primary {
+      background: var(--navy);
+      color: white;
+      box-shadow: 0 2px 5px #0b1e3d12;
+    }
+
+    .button-secondary {
+      background: transparent;
+      border-color: #D8D5CD;
+      color: var(--navy);
+    }
+
+    .button-light {
+      background: var(--parchment);
+      color: var(--navy);
+    }
+
+    .button-danger {
+      color: var(--danger);
+      border-color: #E6C5BF;
+      background: #FFF7F4;
+    }
+
+    .text-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 44px;
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 800;
+      border: 0;
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .muted { color: var(--muted); }
+
+    .overline {
+      font-size: 10px;
+      line-height: 1.4;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--navy);
+    }
+
+    .section-title {
+      font-size: 23px;
+      line-height: 1.18;
+      letter-spacing: -.7px;
+    }
+
+    .surface {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .header {
+      height: 62px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--parchment);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 12px;
+      max-width: 1600px;
+      margin: auto;
+    }
+
+    .desktop-sidebar,
+    .desktop-search,
+    .desktop-avatar {
+      display: none;
+    }
+
+    .notification-dot {
+      position: absolute;
+      right: 10px;
+      top: 9px;
+      width: 8px;
+      height: 8px;
+      border: 2px solid var(--parchment);
+      border-radius: 50%;
+      background: #C76B34;
+    }
+
+    .main {
+      max-width: 1600px;
+      padding: 12px 16px calc(100px + env(safe-area-inset-bottom));
+      margin: auto;
+    }
+
+    .preview-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 13px;
+      font-size: 10px;
+      color: #66717C;
+    }
+
+    .preview-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .preview-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--emerald);
+      border-radius: 50%;
+    }
+
+    .offline-notice {
+      background: #F3E9D7;
+      border: 1px solid #DBC69D;
+      color: #674A21;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    /* Editorial dashboard hero */
+
+    .hero-top {
+      min-width: 0;
+      position: relative;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.17fr) minmax(0, .83fr);
+      align-items: end;
+      gap: 6px;
+      min-height: 174px;
+    }
+
+    .hero-copy {
+      align-self: center;
+      position: relative;
+      z-index: 1;
+      padding: 3px 0 10px;
+    }
+
+    .hero-copy h1 {
+      margin: 9px 0 9px;
+      font-size: clamp(26px, 7.35vw, 39px);
+      line-height: 1.05;
+      letter-spacing: -.95px;
+    }
+
+    .hero-copy p {
+      max-width: 280px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #485567;
+    }
+
+    .hero-picture {
+      position: relative;
+      aspect-ratio: .78;
+      min-height: 150px;
+      max-height: 235px;
+      isolation: isolate;
+      align-self: end;
+      overflow: hidden;
+      border-radius: 120px 120px 12px 12px;
+      background: #DDE6D6;
+    }
+
+    .hero-picture::before {
+      position: absolute;
+      content: "";
+      width: 110%;
+      aspect-ratio: 1;
+      left: -55%;
+      bottom: -52%;
+      border-radius: 50%;
+      background: #15705A;
+      z-index: -1;
+    }
+
+    .hero-picture img {
+      display: block;
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 9px;
+      margin: 11px 0 17px;
+    }
+
+    .hero-actions .button {
+      padding-inline: 9px;
+      font-size: 12px;
+    }
+
+    /* Compact summary */
+
+    .statistics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 75px;
+      padding: 11px 12px;
+      border: 1px solid #E3DFD4;
+      border-radius: 13px;
+      min-width: 0;
+      background: #FCFAF5;
+      color: var(--navy);
+      text-align: left;
+    }
+
+    .stat-icon {
+      width: 35px;
+      height: 35px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .stat-matches { background: #EBEFE5; }
+    .stat-saved { background: #F3E9DF; }
+    .stat-deadlines { background: #F7EEE3; }
+    .stat-applications { background: #E9EDF0; }
+
+    .stat-matches .stat-icon {
+      color: var(--emerald);
+      background: #DCE6D5;
+    }
+
+    .stat-saved .stat-icon {
+      color: #7E4E2D;
+      background: #ECDFCF;
+    }
+
+    .stat-deadlines .stat-icon {
+      color: #A34B35;
+      background: #F1DCCB;
+    }
+
+    .stat-applications .stat-icon {
+      color: var(--navy);
+      background: #DCE4EC;
+    }
+
+    .stat-number {
+      display: block;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 25px;
+      line-height: 1;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 5px;
+      font-size: 10px;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    /* Funding journey */
+
+    .journey {
+      margin-top: 16px;
+      padding: 13px 14px 12px;
+      background: #FFFEFB;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+
+    .journey-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .journey-heading h2 {
+      font-size: 19px;
+      line-height: 1.2;
+      letter-spacing: -.55px;
+    }
+
+    .profile-percent {
+      color: var(--emerald);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .journey-steps {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      padding: 0;
+      margin: 0;
+      position: relative;
+    }
+
+    .journey-steps::before {
+      content: "";
+      position: absolute;
+      height: 2px;
+      top: 12px;
+      left: 12.5%;
+      right: 12.5%;
+      background: #DFDED5;
+    }
+
+    .journey-steps li {
+      position: relative;
+      text-align: center;
+    }
+
+    .journey-step {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      gap: 5px;
+      width: 100%;
+      padding: 0 3px;
+      min-height: 48px;
+      border: 0;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      color: #657079;
+    }
+
+    .step-dot {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: #FDFCF8;
+      border: 2px solid #D8D6CE;
+      color: #68716F;
+      font-size: 10px;
+    }
+
+    .journey-step[data-state="complete"] {
+      color: var(--emerald);
+    }
+
+    .journey-step[data-state="complete"] .step-dot {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: white;
+    }
+
+    .journey-step[data-state="current"] {
+      color: var(--navy);
+    }
+
+    .journey-step[data-state="current"] .step-dot {
+      color: var(--navy);
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px #0b1e3d0A;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: #E9E6DE;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: inherit;
+      width: 0;
+      transition: width 400ms var(--ease);
+    }
+
+    .journey-footer {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      align-items: center;
+      gap: 13px;
+      margin-top: 2px;
+    }
+
+    .journey-footer .text-action {
+      min-height: 36px;
+      font-size: 11px;
+    }
+
+    /* Recommended scholarships */
+
+    .content-grid {
+      margin-top: 17px;
+      display: grid;
+      gap: 24px;
+      min-width: 0;
+    }
+
+    .primary-content,
+    .secondary-content {
+      min-width: 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 11px;
+    }
+
+    .section-heading p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .recommendations {
+      display: flex;
+      position: relative;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1px;
+      overscroll-behavior-inline: contain;
+      scrollbar-width: none;
+      gap: 11px;
+      padding: 1px 1px 5px;
+      margin-right: -16px;
+      padding-right: 16px;
+    }
+
+    .recommendations::-webkit-scrollbar { display: none; }
+
+    .scholarship-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 14px;
+      gap: 10px;
+      box-shadow: 0 2px 4px #0B1E3D04;
+      position: relative;
+    }
+
+    .recommendations .scholarship-card {
+      flex: 0 0 calc(91% - 4px);
+      scroll-snap-align: start;
+      min-height: 190px;
+    }
+
+    .recommendations .scholarship-card:first-child {
+      border-color: #C9D9CC;
+      background: #FBFCF6;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .provider-mark {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #E9EDE4;
+      color: var(--emerald);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.8px;
+    }
+
+    .provider-mark[data-tone="navy"] {
+      background: #E5EAF0;
+      color: var(--navy);
+    }
+
+    .provider-mark[data-tone="amber"] {
+      background: #F1E6D5;
+      color: #81561F;
+    }
+
+    .provider-mark[data-tone="plum"] {
+      background: #EAE4EE;
+      color: #615078;
+    }
+
+    .card-title-wrap { flex: 1; min-width: 0; }
+
+    .provider-name {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .card-title {
+      font-family: "Fraunces", Georgia, serif;
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -.3px;
+      margin-top: 2px;
+    }
+
+    .card-title-button {
+      display: block;
+      padding: 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      width: 100%;
+    }
+
+    .bookmark-button {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--navy);
+    }
+
+    .bookmark-button[aria-pressed="true"] {
+      color: var(--emerald);
+      background: #E7EFE5;
+      border-color: #CCDCCC;
+    }
+
+    .bookmark-button[aria-pressed="true"] .icon {
+      fill: currentColor;
+      stroke-width: 1.3;
+    }
+
+    .card-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 750;
+      padding: 4px 7px;
+      line-height: 1.35;
+      background: #EFECE4;
+      color: #555E66;
+    }
+
+    .tag-match {
+      background: #E4EDE2;
+      color: #225D48;
+    }
+
+    .tag-upcoming {
+      background: #F2E7D6;
+      color: #845419;
+    }
+
+    .card-description {
+      font-size: 12px;
+      color: #53606D;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-amount {
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #EAE7DF;
+      gap: 8px;
+    }
+
+    .deadline-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #58636E;
+      font-weight: 700;
+    }
+
+    .deadline-label[data-urgent="true"] { color: var(--danger); }
+
+    .card-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-weight: 800;
+      color: var(--navy);
+      background: none;
+      border: 0;
+      min-height: 44px;
+      padding: 0;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin: 4px 0 7px;
+    }
+
+    .carousel-dot {
+      width: 29px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+    }
+
+    .carousel-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #CECFC7;
+      transition: width 160ms var(--ease), background 160ms;
+    }
+
+    .carousel-dot[aria-current="true"]::before {
+      width: 20px;
+      border-radius: 8px;
+      background: var(--emerald);
+    }
+
+    /* Ade: illustrated companion, not a floating obstruction */
+
+    .ade-banner {
+      display: grid;
+      grid-template-columns: 104px minmax(0,1fr);
+      min-height: 142px;
+      align-items: end;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 15px;
+      background: var(--navy);
+      color: white;
+      margin-top: 15px;
+    }
+
+    .ade-banner::after {
+      content: "";
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: #15705A;
+      opacity: .65;
+      position: absolute;
+      right: -110px;
+      bottom: -115px;
+      z-index: -1;
+    }
+
+    .ade-art {
+      width: 100%;
+      display: block;
+      height: auto;
+      overflow: visible;
+      align-self: end;
+    }
+
+    .ade-copy {
+      padding: 17px 13px 14px 6px;
+      align-self: center;
+    }
+
+    .ade-copy h2 {
+      color: white;
+      font-size: 21px;
+      line-height: 1.13;
+      letter-spacing: -.4px;
+    }
+
+    .ade-copy p {
+      color: #DFE7ED;
+      font-size: 11px;
+      line-height: 1.55;
+      margin: 7px 0 11px;
+    }
+
+    .ade-copy .button {
+      min-height: 39px;
+      font-size: 11px;
+      padding: 8px 11px;
+    }
+
+    .secondary-content {
+      display: grid;
+      gap: 15px;
+      align-content: start;
+    }
+
+    .rail-section { padding: 17px; }
+
+    .rail-title {
+      font-size: 21px;
+      line-height: 1.2;
+      letter-spacing: -.5px;
+    }
+
+    .rail-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .rail-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid #E9E5DB;
+      padding: 12px 0;
+      background: none;
+      text-align: left;
+      min-height: 58px;
+    }
+
+    .rail-row:last-child { border-bottom: 0; }
+
+    .rail-row strong {
+      display: block;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--navy);
+    }
+
+    .rail-row small {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .date-block {
+      min-width: 43px;
+      height: 47px;
+      border-radius: 9px;
+      background: #F1E7DA;
+      color: #8F4B2E;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .date-block b {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .resource-promo {
+      padding: 20px;
+      background: #E6EBDF;
+      border: 1px solid #D5DED1;
+      border-radius: 15px;
+      color: var(--navy);
+    }
+
+    .resource-promo h2 {
+      font-size: 23px;
+      line-height: 1.2;
+      margin-top: 10px;
+    }
+
+    .resource-promo p {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #536658;
+      margin: 7px 0 12px;
+    }
+
+    /* Navigation */
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--navy);
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-profile {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 20px 0 15px;
+      min-width: 0;
+    }
+
+    .sidebar-profile strong {
+      display: block;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .sidebar-profile small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .navigation {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 45px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      width: 100%;
+      background: transparent;
+      text-align: left;
+      border: 0;
+      transition:
+        background var(--feedback) var(--ease),
+        color var(--feedback) var(--ease);
+    }
+
+    .nav-item[aria-current="page"] {
+      background: var(--navy);
+      color: white;
+    }
+
+    .nav-divider {
+      margin: 12px 0;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .sidebar-ade {
+      margin-top: 18px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #E3E9D9;
+      border: 1px solid #D7E0D1;
+      border-radius: 13px;
+      min-height: 128px;
+      padding: 14px 12px;
+    }
+
+    .sidebar-ade .ade-art {
+      position: absolute;
+      bottom: -2px;
+      right: -5px;
+      width: 88px;
+      z-index: -1;
+    }
+
+    .sidebar-ade h2 {
+      font-size: 21px;
+      letter-spacing: -.4px;
+    }
+
+    .sidebar-ade p {
+      max-width: 120px;
+      margin: 3px 0 9px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .sidebar-ade .button {
+      min-height: 37px;
+      padding: 8px 12px;
+      font-size: 11px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(5,minmax(0,1fr));
+      background: #FFFEFB;
+      border-top: 1px solid var(--line);
+      padding: 6px 7px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 53px;
+      gap: 3px;
+      color: #5B6876;
+      font-size: 10px;
+      font-weight: 650;
+      border-radius: 10px;
+      line-height: 1.25;
+    }
+
+    .bottom-link .nav-glyph {
+      width: 43px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      transition: background 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    .bottom-link[aria-current="page"] {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .bottom-link[aria-current="page"] .nav-glyph {
+      background: var(--navy);
+      color: white;
+    }
+
+    /* Functional secondary views */
+
+    .view-header {
+      margin: 5px 0 22px;
+      max-width: 720px;
+    }
+
+    .view-header h1 {
+      font-size: clamp(29px, 6vw, 43px);
+      line-height: 1.12;
+      letter-spacing: -1px;
+    }
+
+    .view-header p {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 13px;
+      border: 1px solid #DAD7CE;
+      border-radius: 11px;
+      background: var(--surface);
+      min-height: 48px;
+      color: var(--navy);
+    }
+
+    .search-box input {
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      background: transparent;
+      border: 0;
+      color: var(--ink);
+      outline: none;
+      font-size: 13px;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px #15705A0C;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 9px;
+      margin-top: 11px;
+    }
+
+    .filter-grid label,
+    .field-label {
+      display: block;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .input {
+      background: #FFFEFB;
+      border: 1px solid #DCD9D0;
+      border-radius: 9px;
+      color: var(--ink);
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      font-size: 13px;
+      max-width: 100%;
+    }
+
+    textarea.input {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .listing-grid {
+      display: grid;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .list-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 6px 16px;
+    }
+
+    .empty-state {
+      grid-column: 1/-1;
+      text-align: center;
+      border: 1px dashed #D6D4CB;
+      border-radius: 14px;
+      background: #FAF8F2;
+      padding: 28px 19px;
+    }
+
+    .empty-state h2 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 340px;
+      margin: 0 auto 15px;
+    }
+
+    .application-row {
+      display: grid;
+      grid-template-columns: 42px minmax(0,1fr);
+      align-items: start;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+
+    .application-row:last-child { border-bottom: 0; }
+
+    .application-title {
+      font-weight: 800;
+      color: var(--navy);
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .application-controls {
+      grid-column: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .application-controls .input { flex: 1; min-width: 0; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #E8EDF3;
+      color: #315273;
+      border-radius: 7px;
+      padding: 5px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .status-pill[data-status="submitted"],
+    .status-pill[data-status="awarded"] {
+      color: var(--emerald);
+      background: #E1EBE0;
+    }
+
+    .status-pill[data-status="not-awarded"] {
+      color: #805C3A;
+      background: #F1E8DC;
+    }
+
+    .resource-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .resource-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .resource-card h2 {
+      margin: 10px 0 6px;
+      font-size: 23px;
+      letter-spacing: -.5px;
+      line-height: 1.2;
+    }
+
+    .resource-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .form-panel {
+      max-width: 680px;
+      padding: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .image-choice {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .image-choice:has(input:checked) {
+      background: #E9EFE4;
+      border-color: #AEC5B2;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      accent-color: var(--emerald);
+    }
+
+    .notification-row {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+
+    .notification-row:last-child { border: 0; }
+
+    .notification-row h3 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .notification-row p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .notification-row[data-unread="true"]::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--emerald);
+      border-radius: 50%;
+      margin: 6px 0 0 auto;
+      flex-shrink: 0;
+    }
+
+    /* Native accessible dialogs */
+
+    dialog {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0;
+      margin: auto;
+      width: min(100% - 28px, 510px);
+      max-height: 88dvh;
+      border-radius: 18px;
+      overflow: auto;
+      box-shadow: 0 20px 80px #0b1e3d30;
+    }
+
+    dialog::backdrop {
+      background: #08182B70;
+      animation: backdrop-in 160ms ease-out both;
+    }
+
+    dialog[open]:not(.drawer) {
+      animation: dialog-in 220ms var(--ease) both;
+    }
+
+    @keyframes backdrop-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes dialog-in {
+      from { opacity: 0; transform: translateY(10px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .dialog-head {
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 19px;
+      border-bottom: 1px solid var(--line);
+      z-index: 1;
+    }
+
+    .dialog-head h2 {
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .dialog-body {
+      padding: 20px;
+    }
+
+    .drawer {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: min(86vw, 340px);
+      height: 100dvh;
+      max-height: none;
+      max-width: none;
+      margin: 0;
+      border-radius: 0 17px 17px 0;
+      background: var(--parchment);
+      border: 0;
+      padding: 0;
+    }
+
+    .drawer[open] {
+      animation: drawer-in var(--drawer) cubic-bezier(.19,.92,.29,1) both;
+    }
+
+    @keyframes drawer-in {
+      from { transform: translateX(-101%); }
+      to { transform: translateX(0); }
+    }
+
+    .drawer-inner {
+      padding: 16px 17px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .detail-hero {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 17px;
+    }
+
+    .detail-hero .provider-mark {
+      width: 56px;
+      height: 56px;
+      font-size: 23px;
+    }
+
+    .detail-hero h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 25px;
+      letter-spacing: -.6px;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+
+    .detail-summary {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .detail-summary div {
+      background: #F2F0E8;
+      padding: 13px;
+      border-radius: 10px;
+    }
+
+    .detail-summary small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .detail-summary strong {
+      display: block;
+      color: var(--navy);
+      margin-top: 5px;
+      font-size: 14px;
+    }
+
+    .detail-list {
+      padding: 0 0 0 19px;
+      margin: 9px 0 18px;
+      color: #4B5663;
+      font-size: 13px;
+    }
+
+    .detail-list li { padding: 4px 0; }
+
+    .ade-dialog-intro {
+      display: grid;
+      grid-template-columns: 86px minmax(0,1fr);
+      align-items: center;
+      gap: 15px;
+      background: #E9EEE2;
+      border-radius: 13px;
+      overflow: hidden;
+      padding-right: 13px;
+      margin-bottom: 17px;
+    }
+
+    .ade-dialog-intro h3 {
+      font-family: "Fraunces", Georgia, serif;
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .ade-dialog-intro p {
+      font-size: 11px;
+      color: #526354;
+      margin-top: 5px;
+    }
+
+    .ade-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FAF9F4;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px;
+      min-height: 46px;
+      width: 100%;
+      text-align: left;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ade-answer {
+      background: #F0F4EB;
+      border-left: 3px solid var(--emerald);
+      border-radius: 0 10px 10px 0;
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 100;
+      bottom: calc(83px + env(safe-area-inset-bottom));
+      left: 14px;
+      right: 14px;
+      padding: 13px 16px;
+      background: var(--navy);
+      color: white;
+      border-radius: 11px;
+      box-shadow: 0 6px 22px #0b1e3d25;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 650;
+      animation: dialog-in 180ms var(--ease) both;
+      max-width: 370px;
+    }
+
+    .footer-note {
+      border-top: 1px solid var(--line);
+      padding-top: 17px;
+      margin-top: 30px;
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media (hover:hover) and (pointer:fine) {
+      .button-primary:hover { background: #173351; }
+      .button-secondary:hover { background: #EFECE4; }
+      .icon-button:hover { background: #E9E7DF; }
+      .nav-item:not([aria-current="page"]):hover {
+        background: #EDEBE3;
+      }
+      .stat:hover {
+        transform: translateY(-2px);
+        border-color: #BECBBE;
+        box-shadow: 0 5px 14px #0B1E3D08;
+      }
+      .scholarship-card:hover {
+        border-color: #C6D0C3;
+      }
+      .card-title-button:hover h3 { color: var(--emerald); }
+      .text-action:hover { text-decoration: underline; }
+      .bookmark-button:hover { border-color: var(--emerald); }
+    }
+
+    @media (max-width: 359px) {
+      .main { padding-inline: 12px; }
+      .hero-copy h1 { font-size: 25px; }
+      .hero-copy p { font-size: 11px; }
+      .hero-picture { min-height: 142px; }
+      .hero-actions { gap: 6px; }
+      .hero-actions .button { font-size: 11px; }
+      .hero-actions .icon { width: 16px; }
+      .stat { padding: 9px; gap: 7px; }
+      .stat-icon { width: 30px; height: 30px; }
+      .stat-number { font-size: 23px; }
+      .stat-label { font-size: 10px; }
+      .section-title { font-size: 21px; }
+      .recommendations { margin-right: -12px; padding-right: 12px; }
+      .ade-banner { grid-template-columns: 84px minmax(0,1fr); }
+      .bottom-link { font-size: 9px; }
+    }
+
+    @media (min-width: 640px) {
+      .main { padding-inline: 27px; }
+
+      .hero {
+        grid-template-columns: 1.1fr .9fr;
+        gap: 20px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(39px,5.9vw,52px);
+        max-width: 460px;
+      }
+
+      .hero-copy p { font-size: 15px; }
+      .hero-picture { max-height: 280px; aspect-ratio: 1.05; }
+
+      .hero-actions {
+        display: flex;
+        margin-top: 14px;
+      }
+
+      .hero-actions .button {
+        padding-inline: 18px;
+        font-size: 13px;
+      }
+
+      .statistics { grid-template-columns: repeat(4,minmax(0,1fr)); }
+
+      .stat {
+        flex-wrap: wrap;
+        min-height: 103px;
+        padding: 13px;
+      }
+
+      .stat-label { font-size: 11px; }
+
+      .journey { padding: 17px 20px; }
+      .journey-heading h2 { font-size: 23px; }
+
+      .recommendations {
+        margin-right: 0;
+        padding-right: 1px;
+      }
+
+      .recommendations .scholarship-card {
+        flex-basis: calc(50% - 6px);
+      }
+
+      .secondary-content {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+      }
+
+      .resource-promo { grid-column: 1/-1; }
+      .listing-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .resource-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .filter-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+
+      .ade-banner {
+        grid-template-columns: 145px minmax(0,1fr);
+      }
+
+      .ade-copy h2 { font-size: 25px; }
+      .ade-copy p { font-size: 13px; max-width: 460px; }
+      .ade-copy .button { min-height: 44px; font-size: 12px; }
+
+      .application-row {
+        grid-template-columns: 42px minmax(0,1fr) 240px;
+        align-items: center;
+      }
+
+      .application-controls { grid-column: 3; }
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-only,
+      .bottom-nav,
+      .mobile-brand { display: none !important; }
+
+      .desktop-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        width: var(--sidebar);
+        padding: 23px 18px 17px;
+        background: #FAF8F2;
+        border-right: 1px solid var(--line);
+        overflow-y: auto;
+        z-index: 60;
+        scrollbar-width: thin;
+      }
+
+      .desktop-sidebar .navigation { flex: 1; }
+
+      .desktop-sidebar .nav-item {
+        min-height: 43px;
+        font-size: 13px;
+      }
+
+      .app-shell { margin-left: var(--sidebar); }
+
+      .header { height: 70px; }
+
+      .header-inner {
+        padding: 0 32px;
+        justify-content: flex-end;
+      }
+
+      .desktop-search {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        width: min(400px,60%);
+        min-height: 41px;
+        background: #FAF9F4;
+        border: 1px solid #DEDBD2;
+        border-radius: 9px;
+        padding: 8px 12px;
+        color: #65717F;
+        font-size: 12px;
+        text-align: left;
+      }
+
+      .desktop-avatar {
+        display: grid;
+        width: 37px;
+        height: 37px;
+        border: 0;
+      }
+
+      kbd {
+        border: 1px solid #DDDAD2;
+        background: #F1EFE8;
+        padding: 2px 6px;
+        border-radius: 5px;
+        font: 10px "Manrope", sans-serif;
+        white-space: nowrap;
+      }
+
+      .main { padding: 20px 32px 40px; }
+      .preview-note { margin-bottom: 21px; }
+
+      .hero-top {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) 275px;
+        align-items: center;
+        gap: 25px;
+      }
+
+      .hero {
+        min-height: 210px;
+        grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);
+        gap: 5px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(33px,3.15vw,49px);
+        line-height: 1.04;
+        letter-spacing: -1.6px;
+      }
+
+      .hero-copy p { font-size: 13px; }
+      .hero-picture { max-height: 240px; aspect-ratio: .87; }
+      .hero-actions { margin-bottom: 0; }
+
+      .statistics {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 11px;
+      }
+
+      .stat { min-height: 100px; align-content: center; }
+
+      .journey { margin-top: 24px; padding: 19px 25px 17px; }
+
+      .journey-heading { margin-bottom: 16px; }
+
+      .journey-step {
+        align-items: center;
+        font-size: 12px;
+      }
+
+      .journey-footer {
+        max-width: 520px;
+        margin-top: 7px;
+      }
+
+      .content-grid {
+        margin-top: 25px;
+        grid-template-columns: minmax(0,1fr) 285px;
+        gap: 22px;
+      }
+
+      .secondary-content {
+        display: grid;
+        grid-template-columns: minmax(0,1fr);
+      }
+
+      .recommendations {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        overflow: visible;
+      }
+
+      .recommendations .scholarship-card { min-height: 235px; }
+
+      .recommendations .scholarship-card:nth-child(n+3) {
+        display: none;
+      }
+
+      .carousel-dots { display: none; }
+
+      .ade-banner {
+        grid-template-columns: 145px minmax(0,1fr);
+        min-height: 155px;
+        margin-top: 20px;
+      }
+
+      .ade-copy { padding: 20px 20px 20px 8px; }
+
+      .section-title { font-size: 27px; }
+
+      .toast { left: auto; right: 25px; bottom: 24px; }
+    }
+
+    @media (min-width: 1440px) {
+      :root { --sidebar: 252px; }
+
+      .main { padding-inline: 35px; }
+
+      .hero-top {
+        grid-template-columns: minmax(0,1fr) 340px;
+        gap: 30px;
+      }
+
+      .hero { min-height: 235px; }
+
+      .hero-copy h1 {
+        font-size: clamp(42px,3.35vw,58px);
+      }
+
+      .hero-picture { max-height: 275px; aspect-ratio: 1; }
+
+      .stat { flex-wrap: nowrap; min-height: 98px; }
+
+      .content-grid {
+        grid-template-columns: minmax(0,1fr) 320px;
+        gap: 24px;
+      }
+
+      .recommendations {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 10px;
+      }
+
+      .recommendations .scholarship-card:nth-child(3) {
+        display: flex;
+      }
+
+      .recommendations .scholarship-card {
+        padding: 12px;
+      }
+
+      .recommendations .card-title { font-size: 18px; }
+
+      .listing-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- A single, lightweight icon family and reusable Ade artwork. -->
+
+  <svg xmlns="http://www.w3.org/2000/svg"
+       width="0" height="0"
+       style="position:absolute;overflow:hidden"
+       aria-hidden="true">
+
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="m3 10 9-7 9 7v10H5V10M9 20v-7h6v7"/>
+    </symbol>
+
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.8"/>
+      <path d="m16 16 4.5 4.5"/>
+    </symbol>
+
+    <symbol id="i-bookmark" viewBox="0 0 24 24">
+      <path d="M6 4h12v16l-6-4-6 4z"/>
+    </symbol>
+
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/>
+    </symbol>
+
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="16" rx="2"/>
+      <path d="M7.5 3v5m9-5v5M4 10h16"/>
+    </symbol>
+
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+    </symbol>
+
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M18 9a6 6 0 0 0-12 0v5l-2 4h16l-2-4V9M10 21h4"/>
+    </symbol>
+
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15m-6-6 6 6-6 6"/>
+    </symbol>
+
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m9 6 6 6-6 6"/>
+    </symbol>
+
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="m10 8 6 4-6 4z"/>
+    </symbol>
+
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <circle cx="12" cy="12" r="5"/>
+      <circle cx="12" cy="12" r="1.4"/>
+      <path d="m16 8 5-5"/>
+    </symbol>
+
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12 4.5 4.5L19 7"/>
+    </symbol>
+
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10C16 12 12 8 12 2Z"/>
+    </symbol>
+
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/>
+    </symbol>
+
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M7 3h10v8a5 5 0 0 1-10 0V3ZM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 16v5m-5 0h10"/>
+    </symbol>
+
+    <symbol id="i-message" viewBox="0 0 24 24">
+      <path d="M21 11a9 8 0 0 1-9 8H4l2-4a8 8 0 0 1-3-4 9 8 0 0 1 18 0Z"/>
+    </symbol>
+
+    <symbol id="i-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1.5-1 2M12 17h.01"/>
+    </symbol>
+
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M10 4H4v16h6m4-13 5 5-5 5m5-5H9"/>
+    </symbol>
+
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 6v6l4 2"/>
+    </symbol>
+
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    </symbol>
+
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="m4 16-1 5 5-1L20 8l-5-5L4 16Zm9-11 5 5"/>
+    </symbol>
+
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>
+    </symbol>
+
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v6M12 7h.01"/>
+    </symbol>
+
+    <symbol id="i-briefcase" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="18" height="14" rx="2"/>
+      <path d="M8 7V3h8v4M3 13h18m-11 0v2h4v-2"/>
+    </symbol>
+
+    <!-- Original lightweight 2.5D vector approximation of Ade. -->
+
+    <defs>
+      <linearGradient id="ade-skin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#DB9A63"/>
+        <stop offset=".55" stop-color="#B97542"/>
+        <stop offset="1" stop-color="#864724"/>
+      </linearGradient>
+
+      <linearGradient id="ade-hoodie" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#385779"/>
+        <stop offset=".5" stop-color="#163653"/>
+        <stop offset="1" stop-color="#091D36"/>
+      </linearGradient>
+
+      <linearGradient id="ade-hair" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#47332A"/>
+        <stop offset="1" stop-color="#171819"/>
+      </linearGradient>
+    </defs>
+
+    <symbol id="ade-character" viewBox="0 0 170 190">
+
+      <path d="M15 190v-27c1-28 26-46 54-51l39 1c28 4 49 24 51 51v26Z"
+            fill="url(#ade-hoodie)"/>
+
+      <path d="M27 190v-37c6-12 17-22 29-28l-4 65"
+            fill="#43617C" opacity=".48"/>
+
+      <path d="M118 120c18 12 28 27 31 46v24h-24l-1-52Z"
+            fill="#07182D" opacity=".65"/>
+
+      <path d="M57 121c-2-13 11-23 28-24 18 0 33 8 34 24l-19 23H77Z"
+            fill="#102E4B" stroke="#59718A" stroke-width="2"/>
+
+      <path d="M73 99v23c5 13 25 14 31 1V96Z"
+            fill="url(#ade-skin)"/>
+
+      <path d="M73 108c11 10 21 11 31 2v9c-11 7-22 3-31-4Z"
+            fill="#854526" opacity=".55"/>
+
+      <path d="M49 60c-10-1-13 9-8 20 3 6 8 9 14 7Z"
+            fill="#B57544"/>
+
+      <path d="M122 59c11-2 15 8 9 19-3 7-8 10-14 8Z"
+            fill="#A96239"/>
+
+      <path d="M49 45c5-19 19-28 40-28 21 0 38 16 37 42l-5 24
+               c-6 21-21 36-36 36-17 0-32-14-37-35l-3-24Z"
+            fill="url(#ade-skin)"/>
+
+      <path d="M49 55c2-9 3-17 10-24 12-11 27-13 44-7
+               -17-1-33 5-42 19-5 8-8 22-7 36l-5 1Z"
+            fill="#E7AC72" opacity=".4"/>
+
+      <path d="M113 47c9 11 8 29 4 43-5 15-14 24-26 27
+               16-1 31-12 36-33l2-24Z"
+            fill="#864724" opacity=".28"/>
+
+      <g fill="url(#ade-hair)">
+        <path d="M45 60 39 38c-1-16 9-25 23-29
+                 9-12 27-11 37-8 18-3 36 8 35 24
+                 12 13 5 31-8 40l-6-24c-14-8-44-10-58 0l-7 19Z"/>
+        <circle cx="49" cy="25" r="14"/>
+        <circle cx="62" cy="14" r="13"/>
+        <circle cx="79" cy="11" r="13"/>
+        <circle cx="97" cy="11" r="14"/>
+        <circle cx="113" cy="20" r="14"/>
+        <circle cx="128" cy="34" r="12"/>
+        <circle cx="42" cy="40" r="11"/>
+      </g>
+
+      <g fill="none" stroke="#76503B" stroke-width="2"
+         opacity=".65" stroke-linecap="round">
+        <path d="M49 22c3-5 7-5 10-2M66 13c4-4 8-3 11 0
+                 M84 8c4-2 7-1 10 2M102 15c5-3 9 0 11 5
+                 M121 31c4-2 6 0 7 3"/>
+      </g>
+
+      <path d="M59 57c5-4 13-5 20-1M95 55c7-4 14-3 19 1"
+            stroke="#3C2820" stroke-width="3.6" fill="none"
+            stroke-linecap="round"/>
+
+      <path d="M59 66c5-5 12-5 18 0-5 5-13 5-18 0Z"
+            fill="#FFF2DE"/>
+
+      <path d="M95 65c6-5 13-5 18 0-5 5-13 6-18 0Z"
+            fill="#FFF2DE"/>
+
+      <circle cx="69" cy="66" r="3.8" fill="#302522"/>
+      <circle cx="105" cy="65" r="3.8" fill="#302522"/>
+      <circle cx="70" cy="64.5" r="1.1" fill="white"/>
+      <circle cx="106" cy="63.5" r="1.1" fill="white"/>
+
+      <path d="M86 65 82 81c3 3 9 4 14 0"
+            stroke="#8D4A2D" stroke-width="2.3" fill="none"
+            stroke-linecap="round"/>
+
+      <path d="M69 91c10 5 23 5 35-2-4 11-12 15-20 14-7-1-12-5-15-12Z"
+            fill="#60331F"/>
+
+      <path d="M73 92c9 3 19 2 27-1l-4 5c-7 2-13 2-20 0Z"
+            fill="#FFF4DE"/>
+
+      <path d="M60 128 80 145l-11 8-17-25M114 128 95 145l10 8 18-25"
+            fill="#365977" stroke="#132D49" stroke-width="2"/>
+
+      <path d="M77 146v20m19-20v20"
+            stroke="#DCE2E8" stroke-width="2.8"
+            stroke-linecap="round"/>
+
+      <path d="M41 182c4-20 13-29 25-35"
+            stroke="#7891A5" stroke-width="2" opacity=".4"
+            fill="none"/>
+
+      <path d="M112 163c-8-4-13 6-5 9 12 5 3 14-5 9"
+            fill="none" stroke="#F7F5EF" stroke-width="4"
+            stroke-linecap="round"/>
+
+      <path d="m101 181 17-20"
+            stroke="#4FBC98" stroke-width="2.5"
+            stroke-linecap="round"/>
+
+    </symbol>
+  </svg>
+
+  <!-- Desktop navigation: permanent and independently scrollable. -->
+
+  <aside class="desktop-sidebar" aria-label="Main navigation">
+
+    <a class="brand" href="#dashboard">
+      <img src="https://www.scholars.com.ng/logo.svg" alt="" width="34" height="34">
+      <span class="brand-name">Scholars</span>
+    </a>
+
+    <div class="sidebar-profile">
+      <span class="avatar" data-initials>AB</span>
+      <div class="min-w-0">
+        <strong data-profile-name>Abolaji Bright</strong>
+        <small data-profile-course>Software Engineering</small>
+        <small data-profile-level>100 Level</small>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <div class="flex justify-between gap-2 text-[11px] font-bold mb-2">
+        <span>Profile completion</span>
+        <span class="text-emerald" data-profile-percent>75%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" data-profile-progress></div>
+      </div>
+    </div>
+
+    <nav class="navigation" aria-label="Desktop sections">
+
+      <a class="nav-item" href="#dashboard" data-nav="dashboard">
+        <svg class="icon"><use href="#i-home"/></svg>
+        Dashboard
+      </a>
+
+      <a class="nav-item" href="#browse" data-nav="browse">
+        <svg class="icon"><use href="#i-search"/></svg>
+        Browse scholarships
+      </a>
+
+      <a class="nav-item" href="#opportunities" data-nav="opportunities">
+        <svg class="icon"><use href="#i-briefcase"/></svg>
+        Opportunities
+      </a>
+
+      <a class="nav-item" href="#saved" data-nav="saved">
+        <svg class="icon"><use href="#i-bookmark"/></svg>
+        Saved scholarships
+      </a>
+
+      <a class="nav-item" href="#applications" data-nav="applications">
+        <svg class="icon"><use href="#i-layers"/></svg>
+        My applications
+      </a>
+
+      <a class="nav-item" href="#matches" data-nav="matches">
+        <svg class="icon"><use href="#i-target"/></svg>
+        Your matches
+      </a>
+
+      <a class="nav-item" href="#deadlines" data-nav="deadlines">
+        <svg class="icon"><use href="#i-calendar"/></svg>
+        Deadlines
+      </a>
+
+      <a class="nav-item" href="#resources" data-nav="resources">
+        <svg class="icon"><use href="#i-book"/></svg>
+        Resource Center
+      </a>
+
+      <a class="nav-item" href="#achievements" data-nav="achievements">
+        <svg class="icon"><use href="#i-trophy"/></svg>
+        Achievements
+      </a>
+
+      <div class="nav-divider"></div>
+
+      <a class="nav-item" href="#profile" data-nav="profile">
+        <svg class="icon"><use href="#i-user"/></svg>
+        Profile &amp; settings
+      </a>
+
+      <a class="nav-item" href="#notifications" data-nav="notifications">
+        <svg class="icon"><use href="#i-bell"/></svg>
+        Notifications
+      </a>
+
+      <a class="nav-item" href="#feedback" data-nav="feedback">
+        <svg class="icon"><use href="#i-message"/></svg>
+        Send feedback
+      </a>
+
+    </nav>
+
+    <div class="sidebar-ade">
+      <svg class="ade-art" aria-hidden="true">
+        <use href="#ade-character"/>
+      </svg>
+      <h2>Meet Ade</h2>
+      <p>Your scholarship companion.</p>
+      <button class="button button-primary" type="button" data-modal="ade-dialog">
+        Ask Ade
+        <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+
+    <button class="nav-item mt-3" type="button" data-modal="reset-dialog">
+      <svg class="icon"><use href="#i-logout"/></svg>
+      Log out of demo
+    </button>
+
+  </aside>
+
+  <div class="app-shell">
+
+    <header class="header">
+      <div class="header-inner">
+
+        <button class="icon-button mobile-only"
+                id="drawer-trigger"
+                type="button"
+                aria-label="Open navigation"
+                aria-controls="navigation-drawer"
+                aria-expanded="false">
+          <svg class="icon icon-lg"><use href="#i-menu"/></svg>
+        </button>
+
+        <a class="brand mobile-brand" href="#dashboard">
+          <img src="https://www.scholars.com.ng/logo.svg"
+               alt="" width="34" height="34">
+          <span class="brand-name">Scholars</span>
+        </a>
+
+        <button class="desktop-search" type="button" data-search-focus>
+          <span class="flex items-center gap-2">
+            <svg class="icon icon-sm"><use href="#i-search"/></svg>
+            Search scholarships and opportunities
+          </span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <a class="icon-button" href="#notifications" aria-label="Notifications">
+          <svg class="icon icon-lg"><use href="#i-bell"/></svg>
+          <span class="notification-dot" data-unread-dot hidden></span>
+        </a>
+
+        <button class="avatar desktop-avatar" type="button" data-go="profile"
+                aria-label="Open profile" data-initials>AB</button>
+
+      </div>
+    </header>
+
+    <main id="main-content" class="main" tabindex="-1">
+
+      <div class="preview-note">
+        <span class="preview-label">Interactive demo · sample data</span>
+        <span id="today-label"></span>
+      </div>
+
+      <div id="offline-notice" class="offline-notice" role="status" hidden>
+        You're offline. Local scholarship and application controls remain available.
+        Images and fonts may be unavailable.
+      </div>
+
+      <noscript>
+        <div class="offline-notice">
+          Enable JavaScript to use this interactive dashboard prototype.
+        </div>
+      </noscript>
+
+      <!-- DASHBOARD -->
+
+      <section id="view-dashboard" data-view="dashboard">
+
+        <div class="hero-top">
+
+          <div class="min-w-0">
+
+            <div class="hero">
+
+              <div class="hero-copy">
+                <div class="overline" id="greeting">
+                  Good morning, Abolaji
+                </div>
+
+                <h1 tabindex="-1">
+                  Keep building your funding journey.
+                </h1>
+
+                <p>
+                  Personalized scholarships and guidance to help you fund your studies.
+                </p>
+              </div>
+
+              <div class="hero-picture">
+                <img id="hero-photo"
+                     alt="Nigerian university students on campus"
+                     width="560" height="640"
+                     decoding="async"
+                     fetchpriority="high">
+              </div>
+
+            </div>
+
+            <div class="hero-actions">
+
+              <button class="button button-primary"
+                      type="button" data-search-focus>
+                <svg class="icon icon-sm"><use href="#i-search"/></svg>
+                Find opportunities
+              </button>
+
+              <button class="button button-secondary"
+                      type="button" data-modal="how-dialog">
+                <svg class="icon icon-sm"><use href="#i-play"/></svg>
+                How it works
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="statistics" aria-label="Scholarship overview">
+
+            <a class="stat stat-matches interactive"
+               href="#matches" data-availability="open">
+              <span class="stat-icon">
+                <svg class="icon"><use href="#i-target"/></svg>
+              </span>
+              <span class="min-w-0">
+                <strong class="stat-number" data-count="open">0</strong>
+                <span class="stat-label">Open matches ↗</span>
+              </span>
+            </a>
+
+            <a class="stat stat-saved interactive" href="#saved">
+              <span class="stat-icon">
+                <svg class="icon"><use href="#i-bookmark"/></svg>
+              </span>
+              <span class="min-w-0">
+                <strong class="stat-number" data-count="saved">0</strong>
+                <span class="stat-label">Saved scholarships ↗</span>
+              </span>
+            </a>
+
+            <a class="stat stat-deadlines interactive" href="#deadlines">
+              <span class="stat-icon">
+                <svg class="icon"><use href="#i-calendar"/></svg>
+              </span>
+              <span class="min-w-0">
+                <strong class="stat-number" data-count="closing">0</strong>
+                <span class="stat-label">Closing in 7 days ↗</span>
+              </span>
+            </a>
+
+            <a class="stat stat-applications interactive"
+               href="#applications" data-app-filter="in-progress">
+              <span class="stat-icon">
+                <svg class="icon"><use href="#i-layers"/></svg>
+              </span>
+              <span class="min-w-0">
+                <strong class="stat-number" data-count="in-progress">0</strong>
+                <span class="stat-label">In progress ↗</span>
+              </span>
+            </a>
+
+          </div>
+
+        </div>
+
+        <section class="journey" aria-labelledby="journey-title">
+
+          <div class="journey-heading">
+            <h2 id="journey-title">Your funding journey</h2>
+            <span class="profile-percent">
+              <span data-profile-percent>75%</span> profile
+            </span>
+          </div>
+
+          <ol class="journey-steps">
+
+            <li>
+              <button class="journey-step" type="button"
+                      data-step="profile" data-go="profile">
+                <span class="step-dot">1</span>
+                <span>Profile</span>
+              </button>
+            </li>
+
+            <li>
+              <button class="journey-step" type="button"
+                      data-step="matched" data-go="matches">
+                <span class="step-dot">2</span>
+                <span>Matched</span>
+              </button>
+            </li>
+
+            <li>
+              <button class="journey-step" type="button"
+                      data-step="apply" data-go="applications">
+                <span class="step-dot">3</span>
+                <span>Apply</span>
+              </button>
+            </li>
+
+            <li>
+              <button class="journey-step" type="button"
+                      data-step="win" data-go="achievements">
+                <span class="step-dot">4</span>
+                <span>Win</span>
+              </button>
+            </li>
+
+          </ol>
+
+          <div class="journey-footer">
+            <div class="progress-track"
+                 role="progressbar"
+                 aria-label="Profile completion"
+                 aria-valuemin="0" aria-valuemax="100"
+                 aria-valuenow="75"
+                 data-progressbar>
+              <div class="progress-fill" data-profile-progress></div>
+            </div>
+
+            <a href="#profile" class="text-action" id="journey-action">
+              Complete profile
+              <svg class="icon icon-sm"><use href="#i-chevron"/></svg>
+            </a>
+          </div>
+
+        </section>
+
+        <div class="content-grid">
+
+          <div class="primary-content">
+
+            <section aria-labelledby="recommended-title">
+
+              <div class="section-heading">
+                <div class="min-w-0">
+                  <h2 class="section-title" id="recommended-title">
+                    Recommended for you
+                  </h2>
+                  <p>Selected from your scholarship matches.</p>
+                </div>
+
+                <a class="text-action" href="#matches" data-availability="active">
+                  View all
+                  <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+                </a>
+              </div>
+
+              <div id="recommendations"
+                   class="recommendations"
+                   aria-label="Recommended scholarships"
+                   tabindex="0">
+              </div>
+
+              <div class="carousel-dots"
+                   id="recommendation-dots"
+                   aria-label="Recommendation navigation">
+              </div>
+
+            </section>
+
+            <section class="ade-banner" aria-labelledby="ade-banner-title">
+
+              <svg class="ade-art" aria-hidden="true">
+                <use href="#ade-character"/>
+              </svg>
+
+              <div class="ade-copy">
+                <div class="overline"
+                     style="color:#B6D6C8;margin-bottom:5px">
+                  Your study companion
+                </div>
+
+                <h2 id="ade-banner-title">A tip from Ade</h2>
+
+                <p id="ade-dashboard-tip">
+                  Complete your profile to make your scholarship matches more relevant.
+                </p>
+
+                <button class="button button-light"
+                        id="ade-primary-action"
+                        type="button" data-go="profile">
+                  Complete my profile
+                  <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+
+            </section>
+
+          </div>
+
+          <aside class="secondary-content" aria-label="Your scholarship planner">
+
+            <section class="surface rail-section">
+
+              <div class="rail-heading">
+                <h2 class="rail-title">Your applications</h2>
+                <a class="text-action" href="#applications">
+                  View all
+                  <svg class="icon icon-sm"><use href="#i-chevron"/></svg>
+                </a>
+              </div>
+
+              <p class="text-[11px] text-muted mb-2">
+                Continue where you left off.
+              </p>
+
+              <div id="application-preview"></div>
+
+            </section>
+
+            <section class="surface rail-section">
+
+              <div class="rail-heading">
+                <h2 class="rail-title">Upcoming deadlines</h2>
+              </div>
+
+              <p class="text-[11px] text-muted mb-2">
+                Make time for your next application.
+              </p>
+
+              <div id="deadline-preview"></div>
+
+              <a class="text-action" href="#deadlines">
+                View all deadlines
+                <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+              </a>
+
+            </section>
+
+            <section class="resource-promo">
+
+              <svg class="icon icon-lg text-emerald">
+                <use href="#i-book"/>
+              </svg>
+
+              <h2>Prepare with confidence.</h2>
+
+              <p>
+                Practical guides, document checklists and tips for your next application.
+              </p>
+
+              <a class="button button-primary interactive" href="#resources">
+                Explore resources
+                <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+              </a>
+
+            </section>
+
+          </aside>
+
+        </div>
+
+      </section>
+
+      <!-- MATCHES, BROWSE AND OPPORTUNITIES -->
+
+      <section id="view-catalogue" data-view="catalogue" hidden>
+
+        <header class="view-header">
+          <div class="overline mb-2">Discover &amp; compare</div>
+          <h1 id="catalogue-title" tabindex="-1">Your matches</h1>
+          <p id="catalogue-subtitle">
+            Review the requirements of each opportunity before applying.
+          </p>
+        </header>
+
+        <form id="catalogue-form" class="mb-5">
+
+          <label class="search-box">
+            <svg class="icon"><use href="#i-search"/></svg>
+            <span class="sr-only">Search scholarships</span>
+            <input id="scholarship-search" type="search"
+                   placeholder="Search scholarships..."
+                   autocomplete="off">
+          </label>
+
+          <div class="filter-grid">
+
+            <div>
+              <label for="fit-filter">Match confidence</label>
+              <select id="fit-filter" class="input">
+                <option value="all">All matches</option>
+                <option value="excellent">Excellent fit</option>
+                <option value="good">Worth a look</option>
+                <option value="possible">Possible fit</option>
+                <option value="unlikely">Lower confidence</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="availability-filter">Availability</label>
+              <select id="availability-filter" class="input">
+                <option value="active">Open &amp; upcoming</option>
+                <option value="open">Open now</option>
+                <option value="upcoming">Coming soon</option>
+                <option value="closed">Closed</option>
+                <option value="all">All opportunities</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="sort-filter">Sort by</label>
+              <select id="sort-filter" class="input">
+                <option value="match">Best match</option>
+                <option value="deadline">Closing soonest</option>
+                <option value="title">Scholarship name</option>
+              </select>
+            </div>
+
+          </div>
+
+        </form>
+
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <p id="catalogue-count" class="text-xs text-muted" aria-live="polite"></p>
+
+          <button id="clear-filters" class="text-action" type="button">
+            Clear filters
+          </button>
+        </div>
+
+        <div id="catalogue-results" class="listing-grid"></div>
+
+      </section>
+
+      <!-- SAVED -->
+
+      <section id="view-saved" data-view="saved" hidden>
+
+        <header class="view-header">
+          <div class="overline mb-2">Your shortlist</div>
+          <h1 tabindex="-1">Saved scholarships</h1>
+          <p>Keep important opportunities together, including previously closed listings.</p>
+        </header>
+
+        <div id="saved-results" class="listing-grid"></div>
+
+      </section>
+
+      <!-- APPLICATIONS -->
+
+      <section id="view-applications" data-view="applications" hidden>
+
+        <header class="view-header">
+          <div class="overline mb-2">Stay organized</div>
+          <h1 tabindex="-1">My applications</h1>
+          <p>Manage your personal application records. Changes are local to this demo.</p>
+        </header>
+
+        <div class="statistics mb-5">
+
+          <button class="stat stat-applications"
+                  type="button" data-app-filter="in-progress">
+            <span class="stat-icon">
+              <svg class="icon"><use href="#i-layers"/></svg>
+            </span>
+            <span>
+              <strong class="stat-number" data-count="in-progress">0</strong>
+              <span class="stat-label">In progress</span>
+            </span>
+          </button>
+
+          <button class="stat stat-matches"
+                  type="button" data-app-filter="submitted">
+            <span class="stat-icon">
+              <svg class="icon"><use href="#i-check"/></svg>
+            </span>
+            <span>
+              <strong class="stat-number" data-count="submitted">0</strong>
+              <span class="stat-label">Submitted</span>
+            </span>
+          </button>
+
+        </div>
+
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <label for="application-filter" class="text-xs font-bold text-navy">
+            Application status
+          </label>
+          <select id="application-filter" class="input" style="max-width:190px">
+            <option value="all">All applications</option>
+            <option value="in-progress">In progress</option>
+            <option value="submitted">Submitted</option>
+            <option value="awarded">Award received</option>
+            <option value="not-awarded">Not awarded</option>
+          </select>
+        </div>
+
+        <div id="application-list" class="list-panel"></div>
+
+        <a class="button button-primary interactive mt-5" href="#matches">
+          Find another scholarship
+          <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+        </a>
+
+      </section>
+
+      <!-- DEADLINES -->
+
+      <section id="view-deadlines" data-view="deadlines" hidden>
+
+        <header class="view-header">
+          <div class="overline mb-2">Plan ahead</div>
+          <h1 tabindex="-1">Scholarship deadlines</h1>
+          <p>Open opportunities ordered by their closing dates.</p>
+        </header>
+
+        <div id="deadline-list" class="list-panel"></div>
+
+      </section>
+
+      <!-- RESOURCES -->
+
+      <section id="view-resources" data-view="resources" hidden>
+
+        <header class="view-header">
+          <div class="overline mb-2">Learn with Scholars</div>
+          <h1 tabindex="-1">Resource Center</h1>
+          <p>Build stronger applications with practical preparation guides.</p>
+        </header>
+
+        <div class="resource-list">
+
+          <article class="resource-card">
+            <svg class="icon icon-lg text-emerald"><use href="#i-book"/></svg>
+            <div class="overline mt-3">Preparation · 4 min</div>
+            <h2>Your scholarship document checklist</h2>
+            <p>Organize academic records, identification and supporting documents.</p>
+            <button type="button" class="text-action" data-resource="documents">
+              Read guide <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+            </button>
+          </article>
+
+          <article class="resource-card">
+            <svg class="icon icon-lg text-emerald"><use href="#i-edit"/></svg>
+            <div class="overline mt-3">Writing · 5 min</div>
+            <h2>Writing a stronger personal statement</h2>
+            <p>Turn your experiences and aspirations into a clear, authentic narrative.</p>
+            <button type="button" class="text-action" data-resource="statement">
+              Read guide <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+            </button>
+          </article>
+
+          <article class="resource-card">
+            <svg class="icon icon-lg text-emerald"><use href="#i-target"/></svg>
+            <div class="overline mt-3">Eligibility · 3 min</div>
+            <h2>Understanding your match confidence</h2>
+            <p>Learn how to interpret scores without mistaking them for winning odds.</p>
+            <button type="button" class="text-action" data-resource="matching">
+              Read guide <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+            </button>
+          </article>
+
+          <article class="resource-card">
+            <svg class="icon icon-lg text-emerald"><use href="#i-calendar"/></svg>
+            <div class="overline mt-3">Planning · 3 min</div>
+            <h2>Build an application routine</h2>
+            <p>Plan your time around deadlines, preparation and submission requirements.</p>
+            <button type="button" class="text-action" data-resource="planning">
+              Read guide <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+            </button>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- ACHIEVEMENTS -->
+
+      <section id="view-achievements" data-view="achievements" hidden>
+
+        <header class="view-header">
+          <div class="overline mb-2">Your progress</div>
+          <h1 tabindex="-1">Small steps matter.</h1>
+          <p>Milestones reflect actions you have actually recorded in this demo.</p>
+        </header>
+
+        <div id="achievement-list" class="list-panel"></div>
+
+      </section>
+
+      <!-- NOTIFICATIONS -->
+
+      <section id="view-notifications" data-view="notifications" hidden>
+
+        <header class="view-header">
+          <div class="overline mb-2">Stay informed</div>
+          <h1 tabindex="-1">Notifications</h1>
+          <p>Local reminders for your sample scholarships and profile.</p>
+        </header>
+
+        <div class="flex justify-end mb-3">
+          <button class="button button-secondary" id="mark-notifications-read" type="button">
+            Mark all as read
+          </button>
+        </div>
+
+        <div id="notification-list" class="list-panel"></div>
+
+      </section>
+
+      <!-- PROFILE -->
+
+      <section id="view-profile" data-view="profile" hidden>
+
+        <header class="view-header">
+          <div class="overline mb-2">Make Scholars yours</div>
+          <h1 tabindex="-1">Profile &amp; settings</h1>
+          <p>Use fictional details. This prototype does not collect or transmit student records.</p>
+        </header>
+
+        <form id="profile-form" class="surface form-panel">
+
+          <div class="flex items-center gap-3 mb-5">
+            <span class="avatar" data-initials>AB</span>
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-navy" data-profile-name>Abolaji Bright</div>
+              <div class="text-xs text-muted mt-1">
+                <span data-profile-percent>75%</span> complete
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-track mb-6">
+            <div class="progress-fill" data-profile-progress></div>
+          </div>
+
+          <div class="form-grid">
+
+            <div>
+              <label class="field-label" for="profile-name">Display name</label>
+              <input class="input" id="profile-name" maxlength="60"
+                     required autocomplete="off">
+            </div>
+
+            <div>
+              <label class="field-label" for="profile-course">Course</label>
+              <input class="input" id="profile-course"
+                     maxlength="80" autocomplete="off">
+            </div>
+
+            <div>
+              <label class="field-label" for="profile-level">Study level</label>
+              <select class="input" id="profile-level">
+                <option value="">Not specified</option>
+                <option value="100">100 Level</option>
+                <option value="200">200 Level</option>
+                <option value="300">300 Level</option>
+                <option value="400">400 Level</option>
+                <option value="500">500 Level</option>
+                <option value="600">600 Level</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label" for="profile-institution">Institution</label>
+              <input class="input" id="profile-institution"
+                     maxlength="100" placeholder="Example University"
+                     autocomplete="off">
+            </div>
+
+          </div>
+
+          <fieldset class="mt-6 border-0 p-0">
+            <legend class="font-bold text-navy mb-2">
+              Dashboard hero appearance
+            </legend>
+
+            <p class="text-xs text-muted mb-3">
+              Choose an image preference. No gender is inferred from your name or appearance.
+            </p>
+
+            <div class="grid gap-2">
+
+              <label class="image-choice">
+                <input type="radio" name="hero" value="group">
+                Mixed student group — default
+              </label>
+
+              <label class="image-choice">
+                <input type="radio" name="hero" value="male">
+                Male undergraduate
+              </label>
+
+              <label class="image-choice">
+                <input type="radio" name="hero" value="female">
+                Female undergraduate
+              </label>
+
+            </div>
+          </fieldset>
+
+          <p class="text-xs text-muted mt-4">
+            Profile edits update this demonstration's profile progress.
+            The illustrative match scores are fixed sample values, not a live eligibility calculation.
+          </p>
+
+          <button type="submit" class="button button-primary mt-5 w-full sm:w-auto">
+            Save preferences
+            <svg class="icon icon-sm"><use href="#i-check"/></svg>
+          </button>
+
+        </form>
+
+        <button class="button button-danger mt-5"
+                type="button" data-modal="reset-dialog">
+          Reset demonstration
+        </button>
+
+      </section>
+
+      <!-- FEEDBACK -->
+
+      <section id="view-feedback" data-view="feedback" hidden>
+
+        <header class="view-header">
+          <div class="overline mb-2">Help us improve</div>
+          <h1 tabindex="-1">Share feedback</h1>
+          <p>Record a note about this prototype. Nothing will be sent to a server.</p>
+        </header>
+
+        <form id="feedback-form" class="surface form-panel">
+
+          <label class="field-label" for="feedback-category">Topic</label>
+
+          <select id="feedback-category" class="input mb-4">
+            <option>Design and usability</option>
+            <option>Scholarship discovery</option>
+            <option>Applications</option>
+            <option>Ade</option>
+            <option>Other</option>
+          </select>
+
+          <label class="field-label" for="feedback-message">Your feedback</label>
+
+          <textarea id="feedback-message" class="input"
+                    maxlength="1000" required
+                    placeholder="What worked well? What should improve?"></textarea>
+
+          <button type="submit" class="button button-primary mt-4">
+            Save feedback locally
+          </button>
+
+          <p id="feedback-status" class="text-xs text-muted mt-3" role="status"></p>
+
+        </form>
+
+      </section>
+
+      <footer class="footer-note">
+        <span class="font-bold text-navy">Scholars</span>
+        — Your next opportunity starts here.
+        <br>
+        This is an independent interactive design preview.
+        Sample awards are fictional and are not open applications.
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- Mobile navigation -->
+
+  <nav class="bottom-nav" aria-label="Quick navigation">
+
+    <a class="bottom-link" href="#dashboard" data-nav="dashboard">
+      <span class="nav-glyph">
+        <svg class="icon"><use href="#i-grid"/></svg>
+      </span>
+      Dashboard
+    </a>
+
+    <a class="bottom-link" href="#matches" data-nav="matches">
+      <span class="nav-glyph">
+        <svg class="icon"><use href="#i-search"/></svg>
+      </span>
+      Matches
+    </a>
+
+    <a class="bottom-link" href="#applications" data-nav="applications">
+      <span class="nav-glyph">
+        <svg class="icon"><use href="#i-layers"/></svg>
+      </span>
+      Applications
+    </a>
+
+    <a class="bottom-link" href="#deadlines" data-nav="deadlines">
+      <span class="nav-glyph">
+        <svg class="icon"><use href="#i-calendar"/></svg>
+      </span>
+      Deadlines
+    </a>
+
+    <a class="bottom-link" href="#profile" data-nav="profile">
+      <span class="nav-glyph">
+        <svg class="icon"><use href="#i-user"/></svg>
+      </span>
+      Profile
+    </a>
+
+  </nav>
+
+  <!-- Mobile navigation drawer -->
+
+  <dialog id="navigation-drawer" class="drawer" aria-labelledby="drawer-title">
+
+    <div class="drawer-inner">
+
+      <div class="drawer-head">
+
+        <a class="brand" href="#dashboard">
+          <img src="https://www.scholars.com.ng/logo.svg"
+               alt="" width="34" height="34">
+          <span class="brand-name" id="drawer-title">Scholars</span>
+        </a>
+
+        <button class="icon-button" type="button"
+                data-close aria-label="Close navigation" autofocus>
+          <svg class="icon icon-lg"><use href="#i-close"/></svg>
+        </button>
+
+      </div>
+
+      <a class="sidebar-profile" href="#profile">
+        <span class="avatar" data-initials>AB</span>
+        <div class="flex-1 min-w-0">
+          <strong data-profile-name>Abolaji Bright</strong>
+          <small data-profile-course>Software Engineering</small>
+          <small data-profile-level>100 Level</small>
+        </div>
+        <svg class="icon icon-sm"><use href="#i-chevron"/></svg>
+      </a>
+
+      <nav class="navigation" aria-label="Mobile sections">
+
+        <a class="nav-item" href="#dashboard" data-nav="dashboard">
+          <svg class="icon"><use href="#i-home"/></svg>
+          Dashboard
+        </a>
+
+        <a class="nav-item" href="#browse" data-nav="browse">
+          <svg class="icon"><use href="#i-search"/></svg>
+          Browse scholarships
+        </a>
+
+        <a class="nav-item" href="#opportunities" data-nav="opportunities">
+          <svg class="icon"><use href="#i-briefcase"/></svg>
+          Opportunities
+        </a>
+
+        <a class="nav-item" href="#saved" data-nav="saved">
+          <svg class="icon"><use href="#i-bookmark"/></svg>
+          Saved scholarships
+        </a>
+
+        <a class="nav-item" href="#applications" data-nav="applications">
+          <svg class="icon"><use href="#i-layers"/></svg>
+          My applications
+        </a>
+
+        <a class="nav-item" href="#matches" data-nav="matches">
+          <svg class="icon"><use href="#i-target"/></svg>
+          Your matches
+        </a>
+
+        <a class="nav-item" href="#deadlines" data-nav="deadlines">
+          <svg class="icon"><use href="#i-calendar"/></svg>
+          Deadlines
+        </a>
+
+        <a class="nav-item" href="#resources" data-nav="resources">
+          <svg class="icon"><use href="#i-book"/></svg>
+          Resource Center
+        </a>
+
+        <a class="nav-item" href="#achievements" data-nav="achievements">
+          <svg class="icon"><use href="#i-trophy"/></svg>
+          Achievements
+        </a>
+
+        <div class="nav-divider"></div>
+
+        <a class="nav-item" href="#profile" data-nav="profile">
+          <svg class="icon"><use href="#i-user"/></svg>
+          Profile &amp; settings
+        </a>
+
+        <a class="nav-item" href="#notifications" data-nav="notifications">
+          <svg class="icon"><use href="#i-bell"/></svg>
+          Notifications
+        </a>
+
+        <button class="nav-item" type="button" data-modal="how-dialog">
+          <svg class="icon"><use href="#i-help"/></svg>
+          Help &amp; support
+        </button>
+
+        <a class="nav-item" href="#feedback" data-nav="feedback">
+          <svg class="icon"><use href="#i-message"/></svg>
+          Send feedback
+        </a>
+
+      </nav>
+
+      <div class="sidebar-ade">
+
+        <svg class="ade-art" aria-hidden="true">
+          <use href="#ade-character"/>
+        </svg>
+
+        <h2>Meet Ade</h2>
+        <p>Your scholarship companion.</p>
+
+        <button class="button button-primary"
+                type="button" data-modal="ade-dialog">
+          Ask Ade
+          <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+        </button>
+
+      </div>
+
+      <button class="nav-item mt-3" type="button" data-modal="reset-dialog">
+        <svg class="icon"><use href="#i-logout"/></svg>
+        Log out of demo
+      </button>
+
+    </div>
+
+  </dialog>
+
+  <!-- Scholarship details -->
+
+  <dialog id="scholarship-dialog" aria-labelledby="detail-dialog-title">
+
+    <div class="dialog-head">
+      <h2 id="detail-dialog-title">Scholarship details</h2>
+      <button type="button" class="icon-button" data-close aria-label="Close details">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+
+      <div class="detail-hero">
+        <span class="provider-mark" id="detail-monogram"></span>
+        <div class="min-w-0">
+          <p class="text-xs text-muted" id="detail-provider"></p>
+          <h3 id="detail-title"></h3>
+        </div>
+      </div>
+
+      <span class="tag tag-match" id="detail-confidence"></span>
+
+      <p id="detail-description" class="mt-4 text-sm text-muted"></p>
+
+      <div class="detail-summary">
+
+        <div>
+          <small>Illustrative funding</small>
+          <strong id="detail-amount"></strong>
+        </div>
+
+        <div>
+          <small>Application status</small>
+          <strong id="detail-availability"></strong>
+        </div>
+
+        <div>
+          <small>Closing date</small>
+          <strong id="detail-deadline"></strong>
+        </div>
+
+        <div>
+          <small>Match confidence</small>
+          <strong id="detail-score"></strong>
+        </div>
+
+      </div>
+
+      <h3 class="font-bold text-navy">Example eligibility requirements</h3>
+      <ul class="detail-list" id="detail-requirements"></ul>
+
+      <p class="text-xs text-muted mb-5">
+        This is a fictional scholarship record. Match confidence is not a
+        probability of receiving an award. No real application will be submitted.
+      </p>
+
+      <div class="grid gap-2 sm:grid-cols-2">
+
+        <button id="detail-save" class="button button-secondary" type="button">
+          Save scholarship
+        </button>
+
+        <button id="detail-track" class="button button-primary" type="button">
+          Start tracking
+        </button>
+
+      </div>
+
+    </div>
+
+  </dialog>
+
+  <!-- Ade assistance -->
+
+  <dialog id="ade-dialog" aria-labelledby="ade-dialog-title">
+
+    <div class="dialog-head">
+      <h2 id="ade-dialog-title">Ask Ade</h2>
+      <button class="icon-button" type="button" data-close aria-label="Close Ade">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+
+      <div class="ade-dialog-intro">
+        <svg class="ade-art" aria-hidden="true">
+          <use href="#ade-character"/>
+        </svg>
+        <div>
+          <h3>Let's find your next opportunity.</h3>
+          <p>Interactive sample guidance — not a live AI assistant.</p>
+        </div>
+      </div>
+
+      <div class="grid gap-2">
+
+        <button class="ade-option" type="button" data-ade-topic="next">
+          What should I do next?
+          <svg class="icon icon-sm"><use href="#i-chevron"/></svg>
+        </button>
+
+        <button class="ade-option" type="button" data-ade-topic="documents">
+          What documents should I prepare?
+          <svg class="icon icon-sm"><use href="#i-chevron"/></svg>
+        </button>
+
+        <button class="ade-option" type="button" data-ade-topic="matching">
+          How do my matches work?
+          <svg class="icon icon-sm"><use href="#i-chevron"/></svg>
+        </button>
+
+        <button class="ade-option" type="button" data-ade-topic="deadlines">
+          Which deadlines need attention?
+          <svg class="icon icon-sm"><use href="#i-chevron"/></svg>
+        </button>
+
+      </div>
+
+      <div id="ade-answer" class="ade-answer" role="status" aria-live="polite">
+        Choose a question above and I'll help you decide what to do next.
+      </div>
+
+      <button class="button button-primary" id="ade-answer-action" type="button" hidden>
+        Continue
+        <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+      </button>
+
+    </div>
+
+  </dialog>
+
+  <!-- Help -->
+
+  <dialog id="how-dialog" aria-labelledby="how-title">
+
+    <div class="dialog-head">
+      <h2 id="how-title">How Scholars works</h2>
+      <button type="button" class="icon-button" data-close aria-label="Close help">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+
+      <div class="grid gap-5">
+
+        <div class="flex gap-3 items-start">
+          <span class="stat-icon bg-[#E4EBDF] text-emerald">
+            <svg class="icon"><use href="#i-user"/></svg>
+          </span>
+          <div>
+            <h3 class="font-bold text-navy">Complete your profile</h3>
+            <p class="text-xs text-muted mt-1">
+              Organize the academic information used to understand your scholarship needs.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 items-start">
+          <span class="stat-icon bg-[#E4EBDF] text-emerald">
+            <svg class="icon"><use href="#i-target"/></svg>
+          </span>
+          <div>
+            <h3 class="font-bold text-navy">Discover relevant opportunities</h3>
+            <p class="text-xs text-muted mt-1">
+              Review your matches, read eligibility requirements and save promising awards.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 items-start">
+          <span class="stat-icon bg-[#E4EBDF] text-emerald">
+            <svg class="icon"><use href="#i-layers"/></svg>
+          </span>
+          <div>
+            <h3 class="font-bold text-navy">Prepare and track applications</h3>
+            <p class="text-xs text-muted mt-1">
+              Monitor deadlines and record your progress. Actual awards require applications
+              through their official providers.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="button button-primary mt-6 w-full"
+              type="button" data-go="matches">
+        Explore sample scholarships
+        <svg class="icon icon-sm"><use href="#i-arrow"/></svg>
+      </button>
+
+    </div>
+
+  </dialog>
+
+  <!-- Resource reader -->
+
+  <dialog id="resource-dialog" aria-labelledby="resource-dialog-title">
+
+    <div class="dialog-head">
+      <h2 id="resource-dialog-title">Resource guide</h2>
+      <button class="icon-button" type="button" data-close aria-label="Close guide">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <h3 id="resource-article-title"
+          class="display text-[26px] leading-tight mb-4"></h3>
+      <div id="resource-article-content" class="grid gap-3 text-sm text-muted"></div>
+      <button class="button button-secondary mt-5" type="button" data-close>
+        Done reading
+      </button>
+    </div>
+
+  </dialog>
+
+  <!-- Reset confirmation: no fake authentication -->
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+
+    <div class="dialog-head">
+      <h2 id="reset-title">End this demonstration?</h2>
+      <button class="icon-button" type="button" data-close aria-label="Cancel reset">
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <p class="text-sm text-muted">
+        There is no real account connected. Resetting will remove only this
+        prototype's locally saved scholarships, application records, feedback
+        and preferences, then restore the original sample data.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 mt-5">
+        <button class="button button-secondary" type="button" data-close>
+          Cancel
+        </button>
+        <button class="button button-danger" id="confirm-reset" type="button">
+          Reset demo
+        </button>
+      </div>
+    </div>
+
+  </dialog>
+
+  <!-- Dynamic record templates. The application shell remains static HTML. -->
+
+  <template id="scholarship-template">
+
+    <article class="scholarship-card">
+
+      <div class="card-top">
+
+        <span class="provider-mark" data-card="monogram"></span>
+
+        <div class="card-title-wrap">
+          <p class="provider-name" data-card="provider"></p>
+          <button type="button" class="card-title-button" data-card="details">
+            <h3 class="card-title" data-card="title"></h3>
+          </button>
+        </div>
+
+        <button type="button" class="bookmark-button"
+                data-card="save" aria-pressed="false" aria-label="Save scholarship">
+          <svg class="icon"><use href="#i-bookmark"/></svg>
+        </button>
+
+      </div>
+
+      <div class="card-tags">
+        <span class="tag tag-match" data-card="match"></span>
+        <span class="tag" data-card="level"></span>
+      </div>
+
+      <p class="card-description" data-card="description"></p>
+
+      <p class="card-amount" data-card="amount"></p>
+
+      <div class="card-bottom">
+
+        <span class="deadline-label" data-card="deadline">
+          <svg class="icon icon-sm"><use href="#i-calendar"/></svg>
+          <span data-card="deadline-text"></span>
+        </span>
+
+        <button type="button" class="card-open" data-card="open">
+          Details
+          <svg class="icon icon-sm"><use href="#i-chevron"/></svg>
+        </button>
+
+      </div>
+
+    </article>
+
+  </template>
+
+  <template id="application-row-template">
+
+    <article class="application-row">
+
+      <span class="provider-mark" data-row="monogram"></span>
+
+      <div class="min-w-0">
+        <button type="button" class="application-title" data-row="title"></button>
+        <p class="text-xs text-muted mt-1" data-row="provider"></p>
+      </div>
+
+      <div class="application-controls">
+
+        <select class="input" data-row="status" aria-label="Application status">
+          <option value="in-progress">In progress</option>
+          <option value="submitted">Submitted</option>
+          <option value="awarded">Award received</option>
+          <option value="not-awarded">Not awarded</option>
+        </select>
+
+        <button class="icon-button" data-row="remove" type="button"
+                aria-label="Remove application">
+          <svg class="icon"><use href="#i-trash"/></svg>
+        </button>
+
+      </div>
+
+    </article>
+
+  </template>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <svg class="icon"><use href="#i-info"/></svg>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+      const STORAGE_KEY = "scholars-design3-htmlhost-demo-v1";
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const desktop = window.matchMedia("(min-width: 1024px)");
+
+      const routes = new Set([
+        "dashboard", "matches", "browse", "opportunities", "saved",
+        "applications", "deadlines", "resources", "achievements",
+        "notifications", "profile", "feedback"
+      ]);
+
+      const catalogueRoutes = new Set(["matches", "browse", "opportunities"]);
+
+      const heroImages = {
+        group: {
+          src: "https://htmlhost.co/photo/portrait/nigerian-university-students-together-on-campus",
+          alt: "A group of Nigerian university students on campus"
+        },
+        male: {
+          src: "https://htmlhost.co/photo/portrait/nigerian-male-undergraduate-holding-books-on-campus",
+          alt: "A Nigerian male undergraduate holding books on campus"
+        },
+        female: {
+          src: "https://htmlhost.co/photo/portrait/nigerian-female-undergraduate-holding-books-on-campus",
+          alt: "A Nigerian female undergraduate holding books on campus"
+        }
+      };
+
+      /*
+        Fictional awards deliberately use invented providers and titles.
+        Values are illustrative, not real scholarship announcements.
+      */
+
+      const scholarships = [
+        {
+          id: "engineering-futures",
+          title: "Engineering Futures Award",
+          provider: "Example Engineering Foundation",
+          monogram: "EF",
+          tone: "green",
+          score: 96,
+          amount: "₦200,000",
+          level: "100–200 Level",
+          opens: -14,
+          closes: 3,
+          description: "Supporting undergraduate students pursuing engineering and technology degrees.",
+          requirements: [
+            "Currently enrolled in a Nigerian university.",
+            "Studying an engineering or technology-related course.",
+            "Within the first two years of an undergraduate degree."
+          ]
+        },
+        {
+          id: "access-bursary",
+          title: "Undergraduate Access Bursary",
+          provider: "Example Education Trust",
+          monogram: "ET",
+          tone: "navy",
+          score: 91,
+          amount: "₦150,000",
+          level: "All levels",
+          opens: -7,
+          closes: 7,
+          description: "Financial assistance for students managing the costs of undergraduate education.",
+          requirements: [
+            "Enrolled in an undergraduate degree programme.",
+            "Provide evidence of current enrollment.",
+            "Demonstrate financial need through supporting documents."
+          ]
+        },
+        {
+          id: "future-leaders",
+          title: "Future Leaders Merit Grant",
+          provider: "Example Leadership Fund",
+          monogram: "FL",
+          tone: "amber",
+          score: 88,
+          amount: "₦250,000",
+          level: "All levels",
+          opens: -12,
+          closes: 18,
+          description: "Recognizing academic commitment and positive contributions to student communities.",
+          requirements: [
+            "Currently enrolled at a recognized university.",
+            "Provide an academic record.",
+            "Describe a meaningful leadership or community experience."
+          ]
+        },
+        {
+          id: "digital-skills",
+          title: "Digital Skills Study Grant",
+          provider: "Example Technology Initiative",
+          monogram: "DT",
+          tone: "plum",
+          score: 78,
+          amount: "Learning support",
+          level: "All levels",
+          opens: -6,
+          closes: 12,
+          description: "Learning materials and educational support for students developing digital skills.",
+          requirements: [
+            "Currently enrolled in higher education.",
+            "Demonstrate an interest in digital skills.",
+            "Provide a short learning plan."
+          ]
+        },
+        {
+          id: "community-merit",
+          title: "Community Merit Scholarship",
+          provider: "Example Community Foundation",
+          monogram: "CM",
+          tone: "green",
+          score: 69,
+          amount: "₦100,000",
+          level: "100–300 Level",
+          opens: -4,
+          closes: 25,
+          description: "Supporting undergraduate education and meaningful community participation.",
+          requirements: [
+            "Enrolled in an eligible undergraduate programme.",
+            "Provide evidence of community participation.",
+            "Provide current academic records."
+          ]
+        },
+        {
+          id: "science-discovery",
+          title: "Science Discovery Bursary",
+          provider: "Example Research Trust",
+          monogram: "SD",
+          tone: "navy",
+          score: 53,
+          amount: "₦120,000",
+          level: "200–400 Level",
+          opens: -20,
+          closes: 30,
+          description: "Study support for undergraduate students exploring scientific research.",
+          requirements: [
+            "Studying a relevant science programme.",
+            "Meet the specified study-level requirement.",
+            "Prepare a brief statement of academic interests."
+          ]
+        },
+        {
+          id: "campus-innovation",
+          title: "Campus Innovation Award",
+          provider: "Example Innovation Fund",
+          monogram: "CI",
+          tone: "amber",
+          score: 87,
+          amount: "₦300,000",
+          level: "All levels",
+          opens: 10,
+          closes: 42,
+          description: "An upcoming award supporting innovative undergraduate student projects.",
+          requirements: [
+            "Currently enrolled as an undergraduate.",
+            "Prepare a project proposal.",
+            "Review the application requirements when the window opens."
+          ]
+        },
+        {
+          id: "education-equity",
+          title: "Education Equity Grant",
+          provider: "Example Opportunity Trust",
+          monogram: "EQ",
+          tone: "plum",
+          score: 74,
+          amount: "Tuition support",
+          level: "All levels",
+          opens: 15,
+          closes: 50,
+          description: "An upcoming funding opportunity focused on access to higher education.",
+          requirements: [
+            "Provide evidence of university enrollment.",
+            "Prepare supporting financial documents.",
+            "Review the application window before submission."
+          ]
+        },
+        {
+          id: "learning-support",
+          title: "Learning Support Award",
+          provider: "Example Student Fund",
+          monogram: "LS",
+          tone: "green",
+          score: 72,
+          amount: "₦80,000",
+          level: "All levels",
+          opens: -60,
+          closes: -4,
+          description: "A previous sample scholarship retained for shortlist and application history.",
+          requirements: [
+            "Currently enrolled in higher education.",
+            "Provide supporting student records."
+          ]
+        }
+      ];
+
+      const scholarshipMap = new Map(scholarships.map(s => [s.id, s]));
+
+      const applicationLabels = {
+        "in-progress": "In progress",
+        submitted: "Submitted",
+        awarded: "Award received",
+        "not-awarded": "Not awarded"
+      };
+
+      const resourceGuides = {
+        documents: {
+          title: "Your scholarship document checklist",
+          paragraphs: [
+            "Start with your current academic record, proof of enrollment, admission letter and any identification specifically required by the provider.",
+            "Some applications also request examination results, financial information, references or a personal statement. Read the individual eligibility and document requirements before preparing your submission.",
+            "Keep readable digital copies in a private folder. Use descriptive filenames and confirm the permitted file sizes and formats.",
+            "Do not send sensitive documents to unverified contacts. Use the scholarship provider's official application process."
+          ]
+        },
+        statement: {
+          title: "Writing a stronger personal statement",
+          paragraphs: [
+            "Begin by understanding the award's purpose and the actual question you are being asked to answer.",
+            "Choose specific experiences that demonstrate your interests, responsibilities, academic commitment and goals.",
+            "Explain how the scholarship would support your studies without exaggerating circumstances or inventing accomplishments.",
+            "Revise for clarity, accuracy and length. Ask a trusted reader to identify places where your argument is unclear."
+          ]
+        },
+        matching: {
+          title: "Understanding match confidence",
+          paragraphs: [
+            "A match is a starting point for evaluating an opportunity, not a guarantee of eligibility or a prediction of winning.",
+            "Review mandatory requirements first. Your course, study level, institution and other relevant details may affect whether you qualify.",
+            "An incomplete profile can make an assessment less informative. Confirm missing requirements through the scholarship provider.",
+            "The numbers in this prototype are fixed illustrative scores. They do not run the production Scholars matching engine."
+          ]
+        },
+        planning: {
+          title: "Build an application routine",
+          paragraphs: [
+            "Review your saved scholarships regularly and prioritize deadlines that are approaching.",
+            "Work backward from each closing date. Allow enough time for references, academic documents, writing and a final review.",
+            "Avoid waiting until the last hour. Connectivity problems and unexpected document requirements can delay submissions.",
+            "After submitting through the provider's official process, record your progress and retain any confirmation you receive."
+          ]
+        }
+      };
+
+      function lagosToday() {
+        const parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Africa/Lagos",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).formatToParts(new Date());
+
+        return ["year", "month", "day"]
+          .map(type => parts.find(p => p.type === type).value)
+          .join("-");
+      }
+
+      function addDays(iso, offset) {
+        const date = new Date(iso + "T00:00:00Z");
+        date.setUTCDate(date.getUTCDate() + offset);
+        return date.toISOString().slice(0, 10);
+      }
+
+      function initialState() {
+        return {
+          baseDate: lagosToday(),
+          profile: {
+            name: "Abolaji Bright",
+            course: "Software Engineering",
+            level: "100",
+            institution: "",
+            hero: "group"
+          },
+          saved: ["engineering-futures", "learning-support"],
+          applications: {
+            "access-bursary": "in-progress",
+            "digital-skills": "submitted"
+          },
+          readNotifications: [],
+          feedback: []
+        };
+      }
+
+      let storageAvailable = true;
+
+      function loadState() {
+        const defaults = initialState();
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+
+          if (!raw) return defaults;
+
+          const parsed = JSON.parse(raw);
+
+          if (!parsed || typeof parsed !== "object") return defaults;
+
+          const profile = { ...defaults.profile };
+
+          for (const field of ["name", "course", "level", "institution", "hero"]) {
+            if (typeof parsed.profile?.[field] === "string") {
+              profile[field] = parsed.profile[field].slice(0, 100);
+            }
+          }
+
+          if (!profile.name.trim()) profile.name = defaults.profile.name;
+          if (!heroImages[profile.hero]) profile.hero = "group";
+
+          const applications = {};
+
+          for (const [id, status] of Object.entries(parsed.applications || {})) {
+            if (scholarshipMap.has(id) && applicationLabels[status]) {
+              applications[id] = status;
+            }
+          }
+
+          return {
+            baseDate:
+              /^\d{4}-\d{2}-\d{2}$/.test(parsed.baseDate || "") &&
+              Number.isFinite(Date.parse(parsed.baseDate))
+                ? parsed.baseDate
+                : defaults.baseDate,
+
+            profile,
+
+            saved: Array.isArray(parsed.saved)
+              ? [...new Set(parsed.saved.filter(id => scholarshipMap.has(id)))]
+              : defaults.saved,
+
+            applications,
+
+            readNotifications: Array.isArray(parsed.readNotifications)
+              ? parsed.readNotifications.filter(id => typeof id === "string")
+              : [],
+
+            feedback: Array.isArray(parsed.feedback)
+              ? parsed.feedback.slice(-20)
+              : []
+          };
+
+        } catch (error) {
+          storageAvailable = false;
+          return defaults;
+        }
+      }
+
+      let state = loadState();
+      let currentRoute = "dashboard";
+      let selectedScholarship = null;
+      let lastHero = "";
+      let toastTimer = null;
+      let pendingSearchFocus = false;
+
+      const scrollPositions = new Map();
+      const modalOpeners = new WeakMap();
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          storageAvailable = true;
+          return true;
+        } catch (error) {
+          storageAvailable = false;
+          return false;
+        }
+      }
+
+      function announce(message) {
+        clearTimeout(toastTimer);
+
+        $("#toast-message").textContent = message;
+        $("#toast").hidden = false;
+
+        toastTimer = setTimeout(() => {
+          $("#toast").hidden = true;
+        }, 4200);
+      }
+
+      function confirmChange(message) {
+        const stored = persist();
+
+        announce(
+          stored
+            ? message
+            : message + " Browser storage is unavailable; this change may be lost on reload."
+        );
+      }
+
+      function icon(name, small = false) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+
+        svg.setAttribute("class", small ? "icon icon-sm" : "icon");
+        svg.setAttribute("aria-hidden", "true");
+        use.setAttribute("href", "#i-" + name);
+
+        svg.append(use);
+        return svg;
+      }
+
+      function textElement(tag, value, className = "") {
+        const node = document.createElement(tag);
+
+        node.textContent = value;
+        if (className) node.className = className;
+
+        return node;
+      }
+
+      function deadlineDate(scholarship) {
+        return addDays(state.baseDate, scholarship.closes);
+      }
+
+      function daysUntil(scholarship) {
+        return Math.round(
+          (
+            Date.parse(deadlineDate(scholarship) + "T00:00:00Z") -
+            Date.parse(lagosToday() + "T00:00:00Z")
+          ) / 86400000
+        );
+      }
+
+      function availability(scholarship) {
+        if (deadlineDate(scholarship) < lagosToday()) return "closed";
+
+        if (addDays(state.baseDate, scholarship.opens) > lagosToday()) {
+          return "upcoming";
+        }
+
+        return "open";
+      }
+
+      function availabilityLabel(scholarship) {
+        return {
+          open: "Open now",
+          upcoming: "Coming soon",
+          closed: "Closed"
+        }[availability(scholarship)];
+      }
+
+      function deadlineLabel(scholarship) {
+        const status = availability(scholarship);
+        const days = daysUntil(scholarship);
+
+        if (status === "closed") return "Applications closed";
+
+        if (status === "upcoming") {
+          const opens = addDays(state.baseDate, scholarship.opens);
+          return "Opens " + formatDate(opens, false);
+        }
+
+        if (days === 0) return "Closes today";
+        if (days === 1) return "Closes tomorrow";
+
+        return "Closes in " + days + " days";
+      }
+
+      function formatDate(iso, includeYear = true) {
+        return new Intl.DateTimeFormat("en-NG", {
+          timeZone: "UTC",
+          day: "numeric",
+          month: "short",
+          ...(includeYear ? { year: "numeric" } : {})
+        }).format(new Date(iso + "T00:00:00Z"));
+      }
+
+      function tier(scholarship) {
+        if (scholarship.score >= 85) return "excellent";
+        if (scholarship.score >= 65) return "good";
+        if (scholarship.score >= 40) return "possible";
+        return "unlikely";
+      }
+
+      function tierLabel(scholarship) {
+        return {
+          excellent: "Excellent fit",
+          good: "Worth a look",
+          possible: "Possible fit",
+          unlikely: "Lower confidence"
+        }[tier(scholarship)];
+      }
+
+      function openScholarships() {
+        return scholarships.filter(s => availability(s) === "open");
+      }
+
+      function closingScholarships() {
+        return openScholarships()
+          .filter(s => daysUntil(s) <= 7)
+          .sort((a, b) => daysUntil(a) - daysUntil(b));
+      }
+
+      function profileCompletion() {
+        const fields = ["name", "course", "level", "institution"];
+
+        return Math.round(
+          fields.filter(field => String(state.profile[field] || "").trim()).length /
+          fields.length * 100
+        );
+      }
+
+      function initials() {
+        return state.profile.name.trim()
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(name => name[0].toUpperCase())
+          .join("") || "S";
+      }
+
+      function profileUpdate() {
+        const completion = profileCompletion();
+
+        $$("[data-profile-name]").forEach(el => {
+          el.textContent = state.profile.name;
+        });
+
+        $$("[data-profile-course]").forEach(el => {
+          el.textContent = state.profile.course || "Course not specified";
+        });
+
+        $$("[data-profile-level]").forEach(el => {
+          el.textContent = state.profile.level
+            ? state.profile.level + " Level"
+            : "Level not specified";
+        });
+
+        $$("[data-initials]").forEach(el => {
+          el.textContent = initials();
+        });
+
+        $$("[data-profile-percent]").forEach(el => {
+          el.textContent = completion + "%";
+        });
+
+        $$("[data-profile-progress]").forEach(el => {
+          el.style.width = completion + "%";
+        });
+
+        $$("[data-progressbar]").forEach(el => {
+          el.setAttribute("aria-valuenow", String(completion));
+        });
+
+        const hour = Number(
+          new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Africa/Lagos",
+            hour: "2-digit",
+            hourCycle: "h23"
+          }).format(new Date())
+        );
+
+        const greeting = hour < 12
+          ? "Good morning"
+          : hour < 18
+            ? "Good afternoon"
+            : "Good evening";
+
+        $("#greeting").textContent =
+          greeting + ", " + state.profile.name.trim().split(/\s+/)[0];
+
+        const imagePreference = heroImages[state.profile.hero]
+          ? state.profile.hero
+          : "group";
+
+        if (lastHero !== imagePreference) {
+          const image = $("#hero-photo");
+
+          image.hidden = false;
+          image.alt = heroImages[imagePreference].alt;
+          image.src = heroImages[imagePreference].src;
+
+          lastHero = imagePreference;
+        }
+
+        $("#profile-name").value = state.profile.name;
+        $("#profile-course").value = state.profile.course;
+        $("#profile-level").value = state.profile.level;
+        $("#profile-institution").value = state.profile.institution;
+
+        $$('input[name="hero"]').forEach(input => {
+          input.checked = input.value === imagePreference;
+        });
+
+        const journeyAction = $("#journey-action");
+
+        if (completion === 100) {
+          journeyAction.href = "#matches";
+          journeyAction.replaceChildren(
+            document.createTextNode("Review matches"),
+            icon("chevron", true)
+          );
+        } else {
+          journeyAction.href = "#profile";
+          journeyAction.replaceChildren(
+            document.createTextNode("Complete profile"),
+            icon("chevron", true)
+          );
+        }
+      }
+
+      function updateStatistics() {
+        const applicationStatuses = Object.values(state.applications);
+
+        const values = {
+          open: openScholarships().length,
+          saved: state.saved.length,
+          closing: closingScholarships().length,
+          "in-progress": applicationStatuses.filter(s => s === "in-progress").length,
+          submitted: applicationStatuses.filter(s => s === "submitted").length
+        };
+
+        $$("[data-count]").forEach(el => {
+          el.textContent = String(values[el.dataset.count] ?? 0);
+        });
+      }
+
+      function updateJourney() {
+        const steps = {
+          profile: profileCompletion() === 100
+            ? "complete"
+            : "current",
+
+          matched: openScholarships().length
+            ? "complete"
+            : "future",
+
+          apply: Object.values(state.applications)
+            .some(s => s === "submitted" || s === "awarded")
+            ? "complete"
+            : Object.keys(state.applications).length
+              ? "current"
+              : "future",
+
+          win: Object.values(state.applications).includes("awarded")
+            ? "complete"
+            : "future"
+        };
+
+        $$("[data-step]").forEach((button, index) => {
+          const status = steps[button.dataset.step];
+
+          button.dataset.state = status;
+
+          const dot = $(".step-dot", button);
+
+          dot.replaceChildren(
+            status === "complete"
+              ? icon("check", true)
+              : document.createTextNode(String(index + 1))
+          );
+
+          const label = button.dataset.step;
+
+          button.setAttribute(
+            "aria-label",
+            label + " stage: " + status
+          );
+        });
+      }
+
+      function cardFor(scholarship) {
+        const fragment = $("#scholarship-template").content.cloneNode(true);
+        const card = $(".scholarship-card", fragment);
+
+        const field = name => $('[data-card="' + name + '"]', card);
+
+        card.dataset.scholarship = scholarship.id;
+
+        field("monogram").textContent = scholarship.monogram;
+        field("monogram").dataset.tone = scholarship.tone;
+
+        field("provider").textContent = scholarship.provider;
+        field("title").textContent = scholarship.title;
+
+        field("match").textContent = scholarship.score + "% match";
+        field("match").title = tierLabel(scholarship) + " — illustrative confidence";
+
+        field("level").textContent = scholarship.level;
+
+        field("description").textContent = scholarship.description;
+        field("amount").textContent = scholarship.amount;
+
+        field("deadline-text").textContent = deadlineLabel(scholarship);
+
+        field("deadline").dataset.urgent = String(
+          availability(scholarship) === "open" &&
+          daysUntil(scholarship) <= 7
+        );
+
+        const saved = state.saved.includes(scholarship.id);
+        const saveButton = field("save");
+
+        saveButton.dataset.save = scholarship.id;
+        saveButton.setAttribute("aria-pressed", String(saved));
+
+        saveButton.setAttribute(
+          "aria-label",
+          (saved ? "Remove saved " : "Save ") + scholarship.title
+        );
+
+        saveButton.title = saved ? "Remove from saved scholarships" : "Save scholarship";
+
+        field("open").dataset.details = scholarship.id;
+        field("details").dataset.details = scholarship.id;
+
+        return fragment;
+      }
+
+      function emptyState(title, description, action = "Browse scholarships", route = "matches") {
+        const box = document.createElement("div");
+        box.className = "empty-state";
+
+        box.append(
+          textElement("h2", title),
+          textElement("p", description)
+        );
+
+        const link = textElement(
+          "a",
+          action,
+          "button button-primary interactive"
+        );
+
+        link.href = "#" + route;
+        box.append(link);
+
+        return box;
+      }
+
+      function renderCards(container, items, title, description, action, route) {
+        const fragment = document.createDocumentFragment();
+
+        if (!items.length) {
+          fragment.append(emptyState(title, description, action, route));
+        } else {
+          items.forEach(item => fragment.append(cardFor(item)));
+        }
+
+        container.replaceChildren(fragment);
+      }
+
+      function renderRecommendations() {
+        const container = $("#recommendations");
+        const oldScroll = container.scrollLeft;
+
+        const recommended = openScholarships()
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 3);
+
+        renderCards(
+          container,
+          recommended,
+          "Your next opportunity is ahead.",
+          "Review upcoming scholarships and keep your shortlist ready.",
+          "Browse upcoming awards",
+          "opportunities"
+        );
+
+        container.scrollLeft = oldScroll;
+
+        const dots = $("#recommendation-dots");
+
+        dots.replaceChildren();
+
+        recommended.forEach((item, index) => {
+          const button = document.createElement("button");
+
+          button.type = "button";
+          button.className = "carousel-dot";
+          button.dataset.carouselIndex = index;
+
+          button.setAttribute(
+            "aria-label",
+            "Show recommendation " + (index + 1)
+          );
+
+          button.setAttribute("aria-current", String(index === 0));
+
+          dots.append(button);
+        });
+
+        updateCarouselIndicator();
+      }
+
+      function updateCarouselIndicator() {
+        const rail = $("#recommendations");
+        const cards = $$(".scholarship-card", rail);
+
+        if (!cards.length) return;
+
+        const first = cards[0].offsetLeft;
+
+        let index = 0;
+        let distance = Infinity;
+
+        cards.forEach((card, i) => {
+          const difference = Math.abs(
+            card.offsetLeft - first - rail.scrollLeft
+          );
+
+          if (difference < distance) {
+            index = i;
+            distance = difference;
+          }
+        });
+
+        $$(".carousel-dot").forEach((dot, i) => {
+          dot.setAttribute("aria-current", String(i === index));
+        });
+      }
+
+      $("#recommendations").addEventListener(
+        "scroll",
+        updateCarouselIndicator,
+        { passive: true }
+      );
+
+      function renderCatalogue() {
+        const query = $("#scholarship-search").value.trim().toLowerCase();
+        const fit = $("#fit-filter").value;
+        const status = $("#availability-filter").value;
+        const sort = $("#sort-filter").value;
+
+        const records = scholarships.filter(scholarship => {
+          const searchable = [
+            scholarship.title,
+            scholarship.provider,
+            scholarship.level,
+            scholarship.description,
+            ...scholarship.requirements
+          ].join(" ").toLowerCase();
+
+          if (query && !searchable.includes(query)) return false;
+          if (fit !== "all" && tier(scholarship) !== fit) return false;
+
+          if (status === "active" && availability(scholarship) === "closed") {
+            return false;
+          }
+
+          if (
+            !["all", "active"].includes(status) &&
+            availability(scholarship) !== status
+          ) return false;
+
+          return true;
+        });
+
+        records.sort((a, b) => {
+          if (sort === "deadline") return daysUntil(a) - daysUntil(b);
+          if (sort === "title") return a.title.localeCompare(b.title);
+          return b.score - a.score;
+        });
+
+        $("#catalogue-count").textContent =
+          records.length + " sample " +
+          (records.length === 1 ? "opportunity" : "opportunities");
+
+        renderCards(
+          $("#catalogue-results"),
+          records,
+          "No scholarships found",
+          "Try another search or change your filters.",
+          "Return to dashboard",
+          "dashboard"
+        );
+      }
+
+      function clearFilters() {
+        $("#scholarship-search").value = "";
+        $("#fit-filter").value = "all";
+        $("#availability-filter").value = "active";
+        $("#sort-filter").value = "match";
+
+        renderCatalogue();
+      }
+
+      function renderSaved() {
+        const saved = state.saved
+          .map(id => scholarshipMap.get(id))
+          .filter(Boolean);
+
+        renderCards(
+          $("#saved-results"),
+          saved,
+          "Your shortlist is empty",
+          "Save scholarships that interest you so you can return to them later.",
+          "Find scholarships",
+          "matches"
+        );
+      }
+
+      function renderApplications() {
+        const filter = $("#application-filter").value;
+
+        const applications = Object.entries(state.applications)
+          .filter(([id, status]) => {
+            return scholarshipMap.has(id) &&
+              (filter === "all" || filter === status);
+          });
+
+        const list = $("#application-list");
+        const fragment = document.createDocumentFragment();
+
+        if (!applications.length) {
+          fragment.append(
+            emptyState(
+              "No applications in this view",
+              "Open a scholarship and select Start tracking to create a local application record.",
+              "Find opportunities",
+              "matches"
+            )
+          );
+        }
+
+        applications.forEach(([id, status]) => {
+          const scholarship = scholarshipMap.get(id);
+          const row = $("#application-row-template").content.cloneNode(true);
+
+          const field = name => $('[data-row="' + name + '"]', row);
+
+          field("monogram").textContent = scholarship.monogram;
+          field("monogram").dataset.tone = scholarship.tone;
+
+          field("title").textContent = scholarship.title;
+          field("title").dataset.details = id;
+
+          field("provider").textContent = scholarship.provider;
+
+          field("status").value = status;
+          field("status").dataset.applicationStatus = id;
+
+          field("status").setAttribute(
+            "aria-label",
+            "Status of " + scholarship.title
+          );
+
+          field("remove").dataset.removeApplication = id;
+
+          fragment.append(row);
+        });
+
+        list.replaceChildren(fragment);
+      }
+
+      function applicationPreviewRow(id, status) {
+        const scholarship = scholarshipMap.get(id);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "rail-row";
+        button.dataset.details = id;
+
+        const logo = textElement("span", scholarship.monogram, "provider-mark");
+        logo.dataset.tone = scholarship.tone;
+
+        const title = textElement(
+          "strong",
+          scholarship.title,
+          "flex-1 min-w-0"
+        );
+
+        const badge = textElement("span", applicationLabels[status], "status-pill");
+        badge.dataset.status = status;
+
+        button.append(logo, title, badge);
+
+        return button;
+      }
+
+      function deadlineRow(scholarship) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "rail-row";
+        button.dataset.details = scholarship.id;
+
+        const iso = deadlineDate(scholarship);
+        const date = new Date(iso + "T00:00:00Z");
+
+        const block = document.createElement("span");
+        block.className = "date-block";
+
+        const month = new Intl.DateTimeFormat("en", {
+          timeZone: "UTC",
+          month: "short"
+        }).format(date);
+
+        block.append(
+          textElement("span", month.toUpperCase()),
+          textElement("b", String(date.getUTCDate()))
+        );
+
+        const copy = document.createElement("div");
+        copy.className = "flex-1 min-w-0";
+
+        const description = textElement(
+          "small",
+          deadlineLabel(scholarship)
+        );
+
+        if (daysUntil(scholarship) <= 7) {
+          description.style.color = "var(--danger)";
+        }
+
+        copy.append(
+          textElement("strong", scholarship.title),
+          description
+        );
+
+        button.append(block, copy, icon("chevron", true));
+
+        return button;
+      }
+
+      function renderPlanner() {
+        const applications = Object.entries(state.applications)
+          .filter(([id]) => scholarshipMap.has(id));
+
+        const preview = $("#application-preview");
+
+        preview.replaceChildren();
+
+        if (applications.length) {
+          applications.slice(0, 3).forEach(([id, status]) => {
+            preview.append(applicationPreviewRow(id, status));
+          });
+        } else {
+          preview.append(
+            textElement(
+              "p",
+              "No application records yet. Start tracking a scholarship to see it here.",
+              "text-xs text-muted py-3"
+            )
+          );
+        }
+
+        const deadlines = openScholarships()
+          .sort((a, b) => daysUntil(a) - daysUntil(b));
+
+        $("#deadline-preview").replaceChildren(
+          ...deadlines.slice(0, 3).map(deadlineRow)
+        );
+
+        if (!deadlines.length) {
+          $("#deadline-preview").append(
+            textElement("p", "No open deadlines to review.", "text-xs text-muted py-3")
+          );
+        }
+
+        $("#deadline-list").replaceChildren(
+          ...deadlines.map(deadlineRow)
+        );
+
+        if (!deadlines.length) {
+          $("#deadline-list").append(
+            emptyState(
+              "No open deadlines",
+              "Explore upcoming scholarships while preparing your documents."
+            )
+          );
+        }
+      }
+
+      function getNotifications() {
+        const notices = closingScholarships().map(scholarship => ({
+          id: "deadline-" + scholarship.id,
+          title: scholarship.title,
+          message: deadlineLabel(scholarship) + ". Review the sample eligibility requirements.",
+          scholarship: scholarship.id,
+          icon: "calendar"
+        }));
+
+        if (profileCompletion() < 100) {
+          notices.push({
+            id: "profile",
+            title: "Complete your profile",
+            message: "Your demonstration profile is " + profileCompletion() + "% complete.",
+            route: "profile",
+            icon: "user"
+          });
+        }
+
+        return notices;
+      }
+
+      function renderNotifications() {
+        const notices = getNotifications();
+        const list = $("#notification-list");
+
+        const unreadCount = notices.filter(
+          item => !state.readNotifications.includes(item.id)
+        ).length;
+
+        $$("[data-unread-dot]").forEach(el => {
+          el.hidden = unreadCount === 0;
+        });
+
+        list.replaceChildren();
+
+        if (!notices.length) {
+          list.append(
+            emptyState(
+              "You're all caught up",
+              "There are no local reminders requiring your attention.",
+              "Back to dashboard",
+              "dashboard"
+            )
+          );
+          return;
+        }
+
+        notices.forEach(notice => {
+          const row = document.createElement("article");
+          row.className = "notification-row";
+          row.dataset.unread = String(!state.readNotifications.includes(notice.id));
+
+          const mark = document.createElement("span");
+          mark.className = "stat-icon bg-[#E8ECE3] text-emerald";
+          mark.append(icon(notice.icon));
+
+          const content = document.createElement("div");
+          content.className = "flex-1 min-w-0";
+
+          const title = textElement("h3", notice.title);
+          const description = textElement("p", notice.message);
+
+          const action = textElement("button", "Review", "text-action");
+          action.type = "button";
+          action.dataset.notice = notice.id;
+
+          content.append(title, description, action);
+          row.append(mark, content);
+          list.append(row);
+        });
+
+        $("#mark-notifications-read").disabled = unreadCount === 0;
+      }
+
+      function renderAchievements() {
+        const milestones = [
+          {
+            title: "Profile ready",
+            description: "Complete the four sample profile fields.",
+            earned: profileCompletion() === 100
+          },
+          {
+            title: "First shortlist",
+            description: "Save at least one scholarship.",
+            earned: state.saved.length > 0
+          },
+          {
+            title: "Application started",
+            description: "Record your first application.",
+            earned: Object.keys(state.applications).length > 0
+          },
+          {
+            title: "Application submitted",
+            description: "Record a submitted application.",
+            earned: Object.values(state.applications)
+              .some(s => ["submitted", "awarded"].includes(s))
+          },
+          {
+            title: "Funding milestone",
+            description: "Record a sample award received.",
+            earned: Object.values(state.applications).includes("awarded")
+          }
+        ];
+
+        const list = $("#achievement-list");
+
+        list.replaceChildren();
+
+        milestones.forEach(milestone => {
+          const row = document.createElement("div");
+          row.className = "rail-row";
+
+          const mark = document.createElement("span");
+          mark.className = "stat-icon";
+
+          mark.style.background = milestone.earned ? "#E4EBDF" : "#EEECE5";
+          mark.style.color = milestone.earned ? "#15705A" : "#788079";
+
+          mark.append(icon(milestone.earned ? "trophy" : "clock"));
+
+          const copy = document.createElement("div");
+          copy.className = "flex-1 min-w-0";
+
+          copy.append(
+            textElement("strong", milestone.title),
+            textElement("small", milestone.description)
+          );
+
+          const label = textElement(
+            "span",
+            milestone.earned ? "Achieved" : "Not yet",
+            "status-pill"
+          );
+
+          label.dataset.status = milestone.earned ? "awarded" : "in-progress";
+
+          row.append(mark, copy, label);
+          list.append(row);
+        });
+      }
+
+      function updateAdeTip() {
+        const action = $("#ade-primary-action");
+        const tip = $("#ade-dashboard-tip");
+        const closing = closingScholarships().length;
+
+        if (profileCompletion() < 100) {
+          tip.textContent =
+            "Complete your profile to make your scholarship matches more relevant.";
+
+          action.dataset.go = "profile";
+
+          action.replaceChildren(
+            document.createTextNode("Complete my profile"),
+            icon("arrow", true)
+          );
+
+        } else if (closing > 0) {
+          tip.textContent =
+            closing + " sample " +
+            (closing === 1 ? "scholarship closes" : "scholarships close") +
+            " within seven days. Give yourself time to prepare.";
+
+          action.dataset.go = "deadlines";
+
+          action.replaceChildren(
+            document.createTextNode("Review deadlines"),
+            icon("arrow", true)
+          );
+
+        } else {
+          tip.textContent =
+            "Keep your application documents ready and review your saved scholarships regularly.";
+
+          action.dataset.go = "resources";
+
+          action.replaceChildren(
+            document.createTextNode("Explore guides"),
+            icon("arrow", true)
+          );
+        }
+      }
+
+      function refreshData() {
+        const focused = document.activeElement;
+        const savedId = focused?.dataset?.save;
+
+        updateStatistics();
+        updateJourney();
+        renderRecommendations();
+        renderCatalogue();
+        renderSaved();
+        renderApplications();
+        renderPlanner();
+        renderNotifications();
+        renderAchievements();
+        updateAdeTip();
+
+        if (selectedScholarship && $("#scholarship-dialog").open) {
+          updateDetailActions();
+        }
+
+        if (savedId && !document.contains(focused)) {
+          const activeView = $('[data-view]:not([hidden])');
+
+          const equivalent = $$("[data-save]", activeView || document)
+            .find(button => button.dataset.save === savedId);
+
+          equivalent?.focus({ preventScroll: true });
+        }
+      }
+
+      function toggleSaved(id) {
+        const scholarship = scholarshipMap.get(id);
+        if (!scholarship) return;
+
+        const alreadySaved = state.saved.includes(id);
+
+        state.saved = alreadySaved
+          ? state.saved.filter(item => item !== id)
+          : [...state.saved, id];
+
+        refreshData();
+
+        confirmChange(
+          alreadySaved
+            ? "Removed from your saved scholarships."
+            : "Scholarship saved to your local shortlist."
+        );
+      }
+
+      /* Navigation and browser history */
+
+      function go(route) {
+        if (!routes.has(route)) return;
+
+        closeAllDialogs(false);
+
+        if (location.hash === "#" + route) {
+          renderRoute(route, false);
+        } else {
+          location.hash = route;
+        }
+      }
+
+      function renderRoute(route, restoreScroll = true) {
+        if (!routes.has(route)) route = "dashboard";
+
+        const previous = currentRoute;
+
+        if (previous !== route) {
+          scrollPositions.set(previous, window.scrollY);
+        }
+
+        currentRoute = route;
+
+        const view = catalogueRoutes.has(route) ? "catalogue" : route;
+
+        $$("[data-view]").forEach(section => {
+          section.hidden = section.dataset.view !== view;
+        });
+
+        $$("[data-nav]").forEach(link => {
+          const active =
+            link.dataset.nav === route ||
+            (
+              catalogueRoutes.has(route) &&
+              link.dataset.nav === "matches" &&
+              link.classList.contains("bottom-link")
+            );
+
+          if (active) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+
+        if (catalogueRoutes.has(route)) {
+          $("#catalogue-title").textContent = {
+            matches: "Your matches",
+            browse: "Browse scholarships",
+            opportunities: "Scholarship opportunities"
+          }[route];
+
+          $("#catalogue-subtitle").textContent =
+            route === "matches"
+              ? "Review your sample matches and confirm each award's eligibility requirements."
+              : "Explore fictional open, upcoming and previously closed scholarship listings.";
+
+          renderCatalogue();
+        }
+
+        if (route === "applications") renderApplications();
+        if (route === "profile") profileUpdate();
+        if (route === "notifications") renderNotifications();
+
+        document.title =
+          "Scholars — " +
+          (
+            route === "dashboard"
+              ? "Your Funding Journey"
+              : route.charAt(0).toUpperCase() + route.slice(1)
+          );
+
+        requestAnimationFrame(() => {
+          const visible = $('[data-view="' + view + '"]');
+
+          if (pendingSearchFocus && view === "catalogue") {
+            pendingSearchFocus = false;
+            window.scrollTo(0, 0);
+            $("#scholarship-search").focus({ preventScroll: true });
+            return;
+          }
+
+          if (restoreScroll && previous !== route) {
+            window.scrollTo(0, scrollPositions.get(route) || 0);
+            $("h1", visible)?.focus({ preventScroll: true });
+          }
+        });
+      }
+
+      window.addEventListener("hashchange", () => {
+        const route = location.hash.slice(1);
+
+        if (routes.has(route)) {
+          closeAllDialogs(false);
+          renderRoute(route);
+        }
+      });
+
+      /* Modal focus management and drawer motion */
+
+      function openDialog(id) {
+        const dialog = document.getElementById(id);
+
+        if (!dialog || dialog.open) return;
+
+        const opener = document.activeElement;
+        const previousDialog = opener?.closest?.("dialog");
+
+        const originalOpener =
+          previousDialog
+            ? modalOpeners.get(previousDialog) || opener
+            : opener;
+
+        closeAllDialogs(false);
+
+        modalOpeners.set(dialog, originalOpener);
+
+        dialog.showModal();
+
+        if (dialog.id === "navigation-drawer") {
+          $("#drawer-trigger").setAttribute("aria-expanded", "true");
+        }
+      }
+
+      function closeDialog(dialog, animate = true, restoreFocus = true) {
+        if (!dialog?.open) return;
+
+        const opener = modalOpeners.get(dialog);
+
+        const finish = () => {
+          if (dialog.open) dialog.close();
+
+          if (dialog.id === "navigation-drawer") {
+            $("#drawer-trigger").setAttribute("aria-expanded", "false");
+          }
+
+          if (restoreFocus && opener?.isConnected) {
+            opener.focus({ preventScroll: true });
+          }
+        };
+
+        if (
+          animate &&
+          dialog.id === "navigation-drawer" &&
+          !reducedMotion.matches
+        ) {
+          dialog.getAnimations().forEach(animation => animation.cancel());
+
+          const animation = dialog.animate(
+            [
+              { transform: "translateX(0)" },
+              { transform: "translateX(-101%)" }
+            ],
+            {
+              duration: 230,
+              easing: "cubic-bezier(.4,0,.7,1)",
+              fill: "forwards"
+            }
+          );
+
+          animation.finished.then(finish).catch(() => {});
+
+        } else {
+          dialog.getAnimations().forEach(animation => animation.cancel());
+          finish();
+        }
+      }
+
+      function closeAllDialogs(restoreFocus = false) {
+        $$("dialog[open]").forEach(dialog => {
+          closeDialog(dialog, false, restoreFocus);
+        });
+      }
+
+      $$("dialog").forEach(dialog => {
+        dialog.addEventListener("cancel", event => {
+          event.preventDefault();
+          closeDialog(dialog);
+        });
+
+        dialog.addEventListener("click", event => {
+          if (event.target !== dialog) return;
+
+          const rect = dialog.getBoundingClientRect();
+
+          const outside =
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom;
+
+          if (outside) closeDialog(dialog);
+        });
+
+        dialog.addEventListener("close", () => {
+          if (dialog.id === "navigation-drawer") {
+            $("#drawer-trigger").setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+
+      $("#drawer-trigger").addEventListener("click", () => {
+        openDialog("navigation-drawer");
+      });
+
+      desktop.addEventListener("change", event => {
+        if (event.matches) closeDialog($("#navigation-drawer"), false, false);
+      });
+
+      /* Scholarship detail workflow */
+
+      function updateDetailActions() {
+        if (!selectedScholarship) return;
+
+        const id = selectedScholarship.id;
+        const saved = state.saved.includes(id);
+        const existing = state.applications[id];
+
+        $("#detail-save").textContent = saved
+          ? "Remove from saved"
+          : "Save scholarship";
+
+        $("#detail-save").setAttribute("aria-pressed", String(saved));
+
+        $("#detail-track").textContent = existing
+          ? "View application"
+          : availability(selectedScholarship) === "open"
+            ? "Start tracking"
+            : "Not currently open";
+
+        $("#detail-track").disabled =
+          !existing && availability(selectedScholarship) !== "open";
+      }
+
+      function showScholarship(id) {
+        const scholarship = scholarshipMap.get(id);
+        if (!scholarship) return;
+
+        selectedScholarship = scholarship;
+
+        $("#detail-monogram").textContent = scholarship.monogram;
+        $("#detail-monogram").dataset.tone = scholarship.tone;
+        $("#detail-provider").textContent = scholarship.provider;
+        $("#detail-title").textContent = scholarship.title;
+
+        $("#detail-confidence").textContent = tierLabel(scholarship);
+        $("#detail-description").textContent = scholarship.description;
+        $("#detail-amount").textContent = scholarship.amount;
+        $("#detail-availability").textContent = availabilityLabel(scholarship);
+        $("#detail-deadline").textContent = formatDate(deadlineDate(scholarship));
+        $("#detail-score").textContent = scholarship.score + "% — sample";
+
+        $("#detail-requirements").replaceChildren(
+          ...scholarship.requirements.map(requirement =>
+            textElement("li", requirement)
+          )
+        );
+
+        updateDetailActions();
+        openDialog("scholarship-dialog");
+      }
+
+      $("#detail-save").addEventListener("click", () => {
+        if (selectedScholarship) toggleSaved(selectedScholarship.id);
+      });
+
+      $("#detail-track").addEventListener("click", () => {
+        if (!selectedScholarship) return;
+
+        const id = selectedScholarship.id;
+
+        if (state.applications[id]) {
+          $("#application-filter").value = "all";
+          go("applications");
+          return;
+        }
+
+        if (availability(selectedScholarship) !== "open") return;
+
+        state.applications[id] = "in-progress";
+        refreshData();
+
+        confirmChange("Local application record created. No application has been submitted.");
+
+        $("#application-filter").value = "all";
+        go("applications");
+      });
+
+      /* Ade's contextual, local-only guidance */
+
+      function adeAnswer(topic) {
+        let answer;
+        let route;
+        let label;
+
+        if (topic === "next") {
+          const closing = closingScholarships();
+
+          if (closing.length) {
+            answer =
+              "Start with " + closing[0].title +
+              ". It is your closest open sample deadline. Review its requirements " +
+              "and decide whether to prepare an application.";
+
+            route = "deadlines";
+            label = "Review deadlines";
+
+          } else if (profileCompletion() < 100) {
+            answer =
+              "Your sample profile is " + profileCompletion() +
+              "% complete. Add the remaining academic information before reviewing new matches.";
+
+            route = "profile";
+            label = "Complete profile";
+
+          } else {
+            answer =
+              "Your sample profile is complete. Review your scholarship matches, " +
+              "read the individual requirements and save opportunities worth pursuing.";
+
+            route = "matches";
+            label = "Review matches";
+          }
+
+        } else if (topic === "documents") {
+          answer =
+            "Prepare your proof of enrollment, academic records and any references " +
+            "required by the provider. Check the official requirements before sharing " +
+            "sensitive documents.";
+
+          route = "resources";
+          label = "Document guides";
+
+        } else if (topic === "matching") {
+          answer =
+            "Match confidence helps you decide what to investigate. A high score does " +
+            "not guarantee eligibility or funding. The scores here are fictional demonstration values.";
+
+          route = "matches";
+          label = "Review matches";
+
+        } else if (topic === "deadlines") {
+          const count = closingScholarships().length;
+
+          answer = count
+            ? count + " open sample " +
+              (count === 1 ? "scholarship closes" : "scholarships close") +
+              " within seven days. Prepare your documents early and leave time for final checks."
+            : "There are no open sample scholarships closing within the next seven days.";
+
+          route = "deadlines";
+          label = "See deadline planner";
+        }
+
+        $("#ade-answer").textContent = answer;
+
+        const button = $("#ade-answer-action");
+        button.hidden = false;
+        button.dataset.go = route;
+
+        button.replaceChildren(
+          document.createTextNode(label),
+          icon("arrow", true)
+        );
+      }
+
+      function openResource(key) {
+        const article = resourceGuides[key];
+        if (!article) return;
+
+        $("#resource-article-title").textContent = article.title;
+
+        $("#resource-article-content").replaceChildren(
+          ...article.paragraphs.map(paragraph => textElement("p", paragraph))
+        );
+
+        openDialog("resource-dialog");
+      }
+
+      /* Delegated actions, without rebuilding the static app shell. */
+
+      document.addEventListener("click", event => {
+        const target = event.target.closest("button, a");
+
+        if (!target || target.disabled) return;
+
+        if (target.hasAttribute("data-close")) {
+          closeDialog(target.closest("dialog"));
+          return;
+        }
+
+        if (target.dataset.modal) {
+          openDialog(target.dataset.modal);
+          return;
+        }
+
+        if (target.dataset.details) {
+          showScholarship(target.dataset.details);
+          return;
+        }
+
+        if (target.dataset.save) {
+          toggleSaved(target.dataset.save);
+          return;
+        }
+
+        if (target.hasAttribute("data-search-focus")) {
+          pendingSearchFocus = true;
+          $("#availability-filter").value = "active";
+          go("matches");
+          return;
+        }
+
+        if (target.dataset.carouselIndex !== undefined) {
+          const rail = $("#recommendations");
+          const cards = $$(".scholarship-card", rail);
+          const card = cards[Number(target.dataset.carouselIndex)];
+
+          if (card && cards[0]) {
+            rail.scrollTo({
+              left: card.offsetLeft - cards[0].offsetLeft,
+              behavior: reducedMotion.matches ? "auto" : "smooth"
+            });
+          }
+
+          return;
+        }
+
+        if (target.dataset.adeTopic) {
+          adeAnswer(target.dataset.adeTopic);
+          return;
+        }
+
+        if (target.dataset.resource) {
+          openResource(target.dataset.resource);
+          return;
+        }
+
+        if (target.dataset.notice) {
+          const notice = getNotifications()
+            .find(item => item.id === target.dataset.notice);
+
+          if (!notice) return;
+
+          state.readNotifications = [
+            ...new Set([...state.readNotifications, notice.id])
+          ];
+
+          persist();
+          renderNotifications();
+
+          if (notice.scholarship) showScholarship(notice.scholarship);
+          else if (notice.route) go(notice.route);
+
+          return;
+        }
+
+        if (target.dataset.removeApplication) {
+          const id = target.dataset.removeApplication;
+
+          if (
+            state.applications[id] &&
+            window.confirm("Remove this local application record?")
+          ) {
+            delete state.applications[id];
+            refreshData();
+            confirmChange("Local application record removed.");
+          }
+
+          return;
+        }
+
+        if (target.dataset.appFilter) {
+          $("#application-filter").value = target.dataset.appFilter;
+          renderApplications();
+
+          if (target.tagName === "BUTTON") {
+            if (currentRoute !== "applications") go("applications");
+            return;
+          }
+        }
+
+        if (target.dataset.availability) {
+          $("#availability-filter").value = target.dataset.availability;
+          renderCatalogue();
+        }
+
+        if (target.dataset.go) {
+          go(target.dataset.go);
+          return;
+        }
+
+        if (target.tagName === "A") {
+          const href = target.getAttribute("href") || "";
+          const route = href.startsWith("#") ? href.slice(1) : "";
+
+          if (routes.has(route)) {
+            event.preventDefault();
+
+            if (route === "opportunities" && !target.dataset.availability) {
+              $("#availability-filter").value = "active";
+            }
+
+            go(route);
+          }
+        }
+      });
+
+      document.addEventListener("keydown", event => {
+        if (
+          (event.ctrlKey || event.metaKey) &&
+          event.key.toLowerCase() === "k"
+        ) {
+          event.preventDefault();
+          pendingSearchFocus = true;
+          go("matches");
+        }
+      });
+
+      document.addEventListener("change", event => {
+        const target = event.target;
+
+        if (target.dataset.applicationStatus) {
+          const id = target.dataset.applicationStatus;
+          const status = target.value;
+
+          if (
+            Object.hasOwn(state.applications, id) &&
+            applicationLabels[status]
+          ) {
+            state.applications[id] = status;
+
+            refreshData();
+
+            confirmChange(
+              "Application record updated to " + applicationLabels[status] + "."
+            );
+          }
+        }
+      });
+
+      /* Forms: all handled locally. */
+
+      $("#catalogue-form").addEventListener("submit", event => {
+        event.preventDefault();
+        renderCatalogue();
+      });
+
+      $("#scholarship-search").addEventListener("input", renderCatalogue);
+      $("#fit-filter").addEventListener("change", renderCatalogue);
+      $("#availability-filter").addEventListener("change", renderCatalogue);
+      $("#sort-filter").addEventListener("change", renderCatalogue);
+      $("#application-filter").addEventListener("change", renderApplications);
+
+      $("#clear-filters").addEventListener("click", clearFilters);
+
+      $("#profile-form").addEventListener("submit", event => {
+        event.preventDefault();
+
+        const name = $("#profile-name").value.trim();
+
+        if (!name) {
+          $("#profile-name").focus();
+          announce("Enter a sample display name.");
+          return;
+        }
+
+        const selectedHero = $('input[name="hero"]:checked')?.value || "group";
+
+        state.profile = {
+          name,
+          course: $("#profile-course").value.trim(),
+          level: $("#profile-level").value,
+          institution: $("#profile-institution").value.trim(),
+          hero: heroImages[selectedHero] ? selectedHero : "group"
+        };
+
+        profileUpdate();
+        refreshData();
+
+        confirmChange("Your profile preferences have been updated.");
+      });
+
+      $("#feedback-form").addEventListener("submit", event => {
+        event.preventDefault();
+
+        const message = $("#feedback-message").value.trim();
+
+        if (!message) {
+          $("#feedback-message").focus();
+          announce("Enter some feedback before saving.");
+          return;
+        }
+
+        state.feedback.push({
+          category: $("#feedback-category").value,
+          message,
+          date: new Date().toISOString()
+        });
+
+        state.feedback = state.feedback.slice(-20);
+
+        const success = persist();
+
+        $("#feedback-status").textContent = success
+          ? "Feedback saved in this browser. Nothing was sent."
+          : "Feedback is available for this session, but could not be persisted.";
+
+        $("#feedback-message").value = "";
+
+        announce(
+          success
+            ? "Feedback saved locally."
+            : "Feedback recorded for this session only."
+        );
+      });
+
+      $("#mark-notifications-read").addEventListener("click", () => {
+        state.readNotifications = [
+          ...new Set([
+            ...state.readNotifications,
+            ...getNotifications().map(item => item.id)
+          ])
+        ];
+
+        renderNotifications();
+        confirmChange("All local notifications marked as read.");
+      });
+
+      $("#confirm-reset").addEventListener("click", () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          storageAvailable = false;
+        }
+
+        state = initialState();
+        selectedScholarship = null;
+
+        scrollPositions.clear();
+        clearFilters();
+
+        profileUpdate();
+        refreshData();
+
+        closeAllDialogs(false);
+        go("dashboard");
+
+        window.scrollTo(0, 0);
+
+        confirmChange("Demonstration reset to the original sample data.");
+      });
+
+      /* Offline and media fallbacks */
+
+      function updateConnectivity() {
+        $("#offline-notice").hidden = navigator.onLine;
+      }
+
+      window.addEventListener("online", updateConnectivity);
+      window.addEventListener("offline", updateConnectivity);
+
+      $("#hero-photo").addEventListener("error", event => {
+        event.currentTarget.hidden = true;
+      });
+
+      $$(".brand img").forEach(image => {
+        image.addEventListener("error", () => {
+          image.hidden = true;
+        });
+      });
+
+      /* Initial render */
+
+      $("#today-label").textContent = formatDate(lagosToday(), false);
+
+      profileUpdate();
+      refreshData();
+      updateConnectivity();
+
+      const initialRoute = location.hash.slice(1);
+
+      renderRoute(
+        routes.has(initialRoute) ? initialRoute : "dashboard",
+        false
+      );
+
+      if (!storageAvailable) {
+        announce("Browser storage is unavailable. Changes will remain in this session only.");
+      }
+
+    })();
+  </script>
+
+</body>
+</html>

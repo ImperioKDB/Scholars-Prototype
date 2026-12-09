@@ -65,3 +65,7 @@ Published to prototype main in commit 3abce178530f52c439cc1eba68840b0d8e862e6e; 
 - [ ] Audit and fix existing app UX incrementally: navigation, onboarding, eligibility and scholarship discovery, saving, tracking, notification clarity; regression test each change before rollout.
 - [ ] Then audit and complete Resource Center; verify content, search, categories, article pages, editorial workflows and production readiness.
 - No production changes or database writes.
+
+- 2026-12-09: Design 3 dashboard prototype published for provisional review. Visual arrangement remains subject to further refinement.
+
+- 2026-12-09: Design 3 dashboard prototype published for provisional review. Visual arrangement remains subject to further refinement.
